@@ -39,8 +39,12 @@
   "ZAR": 17.6968
  },
  "ars": {
-  "kind": "card (venta)",
-  "source": "DolarApi",
+  "kind": "card",
+  "official": 1630,
+  "tax_pct": 30,
+  "tax": "tax on card payments abroad",
+  "rule": "card tax",
+  "source": "DolarApi (official selling rate)",
   "url": "https://dolarapi.com/",
   "date": "2026-11-25"
  }
