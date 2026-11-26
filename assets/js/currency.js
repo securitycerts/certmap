@@ -2,7 +2,7 @@
 // an approximate amount in the currency the viewer picks. Rates come from
 // data/rates.json, which scripts/rates.mjs fills from public APIs: the European
 // Central Bank reference rates (Frankfurter) and, for the Argentine peso, the
-// "card" rate that applies to card payments abroad (DolarApi).
+// card rate that applies to card payments abroad (official rate from DolarApi plus tax).
 
 let RATES = null;
 let CODE = "USD";
@@ -78,5 +78,5 @@ export function fmtTotal(usd) {
   return CODE === "USD" || !usd || !Number.isFinite(v) ? head : `${head} (≈ ${fmtMoney(v)})`;
 }
 
-export const currencyLabel = code => `${code}${code === "ARS" ? " (card)" : ""} · ${NAMES?.of(code) || code}`;
-export const currencyShort = code => (code === "ARS" ? "ARS card" : code);
+export const currencyLabel = code => `${code} · ${NAMES?.of(code) || code}`;
+export const currencyShort = code => code;
