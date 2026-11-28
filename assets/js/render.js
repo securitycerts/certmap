@@ -1,12 +1,12 @@
 import {
   LEVELS, LEVELS_DISPLAY, LEVEL_LABEL, LEVEL_ORDER, LEVEL_HOURS,
   fmtPrice, fmtLocalPrice, fmtAgo, isStale, slug,
-} from "./format.js?v=946f51ec";
-import { rateSource } from "./currency.js?v=946f51ec";
-import { el, svg } from "./dom.js?v=946f51ec";
-import { makeLogo } from "./logo.js?v=946f51ec";
-import { studyPlan } from "./data.js?v=946f51ec";
-import { orderByPrerequisite, pathSummary, pathTotals, NOTE_MAX } from "./paths.js?v=946f51ec";
+} from "./format.js?v=a4d7e332";
+import { rateSource } from "./currency.js?v=a4d7e332";
+import { el, svg } from "./dom.js?v=a4d7e332";
+import { makeLogo } from "./logo.js?v=a4d7e332";
+import { studyPlan } from "./data.js?v=a4d7e332";
+import { orderByPrerequisite, pathSummary, pathTotals, NOTE_MAX } from "./paths.js?v=a4d7e332";
 
 export { slug, fmtPrice };
 
@@ -388,6 +388,10 @@ export function renderDrawer(root, c, byId) {
       el("a", { class: "prep-more", href: new URL(`../../certs/plan-${c.id}.html`, import.meta.url).href, text: "Open the full study plan" }),
     ));
   }
+
+  // Funding request letter for this certification (built in the browser).
+  children.push(el("p", { class: "drawer-letter" },
+    el("a", { class: "btn", href: new URL(`../../letter/#${c.id}`, import.meta.url).href, text: "Ask your employer to fund it →" })));
 
   // A partner offer sits after the study plan, set apart and labelled as such.
   const offer = _dataRef?.partnerOffers?.get(c.id);

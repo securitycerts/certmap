@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certification funding request letter (PDF, 5 languages) | cert/map</title>
+
+<meta name="description" content="Generate a formal letter asking your employer to fund a cybersecurity certification, with the exam facts, price and renewal, in English, Spanish, Portuguese, French or German.">
+<link rel="canonical" href="https://certmap.dev/letter/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="cert/map">
+<meta property="og:title" content="Certification funding request letter (PDF, 5 languages) | cert/map">
+<meta property="og:description" content="Generate a formal letter asking your employer to fund a cybersecurity certification, with the exam facts, price and renewal, in English, Spanish, Portuguese, French or German.">
+<meta property="og:url" content="https://certmap.dev/letter/">
+<meta property="og:image" content="https://certmap.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://certmap.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self' blob:; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
+<link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
+<link rel="stylesheet" href="../assets/css/static.css?v=e533e1a9">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Certification funding request letter","url":"https://certmap.dev/letter/","isPartOf":{"@type":"WebSite","name":"cert/map","url":"https://certmap.dev/"}}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../">cert<span>/</span>map</a>
+  <nav><a href="../certs/">All certifications</a><a href="../api/">API</a><a href="../donate/">Donate</a><a href="../map/">Interactive roadmap</a></nav>
+  <button type="button" class="sx-open" id="sx-open" hidden aria-label="Search certifications"><span>Search</span><kbd>⌘K</kbd></button>
+</header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../">cert/map</a> / Funding letter</nav>
+<section class="hero left lt-intro">
+  <p class="kicker">Ask for funding</p>
+  <h1>Certification funding request letter</h1>
+  <p class="lead">Write a formal letter asking your employer or a sponsor to pay for a certification. The letter uses the certification's own facts (level, area, exam, validity, renewal and price) and is available in English, Spanish, Portuguese, French and German. Everything stays in your browser: nothing you type here is sent or stored.</p>
+</section>
+<section class="lt-wrap">
+  <form id="lt-form" class="lt-form" autocomplete="off">
+    <label>Certification<select name="cert" required><option>Loading…</option></select></label>
+    <label>Language<select name="lang">
+      <option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option>
+    </select></label>
+    <fieldset><legend>From</legend>
+      <label>Your name<input name="name" maxlength="120"></label>
+      <label>Your role<input name="role" maxlength="120"></label>
+      <label>City<input name="place" maxlength="80"></label>
+    </fieldset>
+    <fieldset><legend>To</legend>
+      <label>Recipient name<input name="rname" maxlength="120"></label>
+      <label>Recipient role<input name="rrole" maxlength="120"></label>
+      <label>Organisation<input name="org" maxlength="120"></label>
+    </fieldset>
+    <label>Links to include (one per line, http or https)<textarea name="links" rows="3" maxlength="1500" spellcheck="false"></textarea></label>
+    <label>Certification logo (optional, PNG, JPEG or WebP)<input type="file" name="logo" accept="image/png,image/jpeg,image/webp"></label>
+    <img id="lt-logo-preview" class="lt-logo-preview" alt="" hidden>
+    <p class="lt-err" id="lt-logo-err" role="alert"></p>
+    <div class="lt-actions"><button type="button" class="btn primary" id="lt-print">Download PDF</button><button type="button" class="btn" id="lt-logo-clear">Remove logo</button></div>
+    <p class="fine">Download PDF opens your browser's print window. Choose Save as PDF as the destination.</p>
+  </form>
+  <article id="lt-letter" class="lt-letter" aria-live="polite"></article>
+</section>
+</main>
+<footer>
+  <p>Part of <a href="../">cert/map</a>, an open-source roadmap of cybersecurity certifications. Prices are list prices in USD and can change, so confirm with the vendor before paying. Last reviewed 2026-11-26.</p>
+  <p><a href="https://github.com/securitycerts/certmap">Source and dataset on GitHub</a> · <a href="../api/">API</a> · <a href="../donate/">Donate</a> · <a href="mailto:contact@certmap.dev">contact@certmap.dev</a></p>
+</footer>
+<script src="../assets/js/search.js?v=a8f6b1c0"></script>
+<script src="../assets/js/letter.js?v=a1ba58aa"></script>
+</body>
+</html>

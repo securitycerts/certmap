@@ -101,7 +101,7 @@ function partnerCard(c) {
 }
 const PAIRS = [...new Map(PAIR_ROWS.map(r => [[r.a, r.b].sort().join("|"), r])).values()];
 
-function page({ path, title, description, body, ld, modified, image = "assets/og.png", root = false, script = "", T = LANGS.en, alternates = [] }) {
+function page({ path, title, description, body, ld, modified, image = "assets/og.png", root = false, script = "", T = LANGS.en, alternates = [], imgSrc = "" }) {
   const canonical = SITE + path;
   const html = `<!doctype html>
 <html lang="${T.code}"${T.dir === "rtl" ? ' dir="rtl"' : ""}>
@@ -122,7 +122,7 @@ ${alternates.map(x => `<link rel="alternate" hreflang="${x.lang}" href="${x.href
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="${SITE}${image}">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'${imgSrc ? " " + imgSrc : ""}; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0b0d12">
@@ -280,7 +280,7 @@ function planPage(c) {
     <div class="stat"><strong>${labs}</strong><span>labs and open source</span></div>
     <div class="stat"><strong>${hours}h</strong><span>study budget at ${c.level} level</span></div>
   </div>
-  <p class="cta"><a class="btn primary" href="../map/#/cert/${c.id}">Open ${esc(c.acronym)} in the interactive roadmap</a> <a class="btn" href="${c.id}.html">${esc(c.acronym)} cost, exam and renewal</a></p>
+  <p class="cta"><a class="btn primary" href="../map/#/cert/${c.id}">Open ${esc(c.acronym)} in the interactive roadmap</a> <a class="btn" href="${c.id}.html">${esc(c.acronym)} cost, exam and renewal</a> <a class="btn" href="../letter/#${c.id}">Ask your employer to fund it</a></p>
   <nav class="toc">${plan.map(ph => `<a href="#${ph.id}">${T.phases[{ know: 0, learn: 1, practice: 2, test: 3 }[ph.id]]} <small>${ph.items.length}</small></a>`).join(" ")}</nav>
 ${planPhases(c, T, { fold: false })}
 ${partnerCard(c)}  <p class="fine">${esc(T.resNote)} Each link was opened when it was added. Exam price: ${esc(priceOf(c))}.</p>
@@ -953,6 +953,48 @@ ${qa.map(([q, a]) => `    <details><summary>${esc(q)}</summary><p>${esc(a)}</p><
   });
 }
 
+// Funding request letter: a form and a live letter, saved as PDF by the browser.
+function letterPage() {
+  const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="../">cert/map</a> / Funding letter</nav>
+<section class="hero left lt-intro">
+  <p class="kicker">Ask for funding</p>
+  <h1>Certification funding request letter</h1>
+  <p class="lead">Write a formal letter asking your employer or a sponsor to pay for a certification. The letter uses the certification's own facts (level, area, exam, validity, renewal and price) and is available in English, Spanish, Portuguese, French and German. Everything stays in your browser: nothing you type here is sent or stored.</p>
+</section>
+<section class="lt-wrap">
+  <form id="lt-form" class="lt-form" autocomplete="off">
+    <label>Certification<select name="cert" required><option>Loading…</option></select></label>
+    <label>Language<select name="lang">
+      <option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option>
+    </select></label>
+    <fieldset><legend>From</legend>
+      <label>Your name<input name="name" maxlength="120"></label>
+      <label>Your role<input name="role" maxlength="120"></label>
+      <label>City<input name="place" maxlength="80"></label>
+    </fieldset>
+    <fieldset><legend>To</legend>
+      <label>Recipient name<input name="rname" maxlength="120"></label>
+      <label>Recipient role<input name="rrole" maxlength="120"></label>
+      <label>Organisation<input name="org" maxlength="120"></label>
+    </fieldset>
+    <label>Links to include (one per line, http or https)<textarea name="links" rows="3" maxlength="1500" spellcheck="false"></textarea></label>
+    <label>Certification logo (optional, PNG, JPEG or WebP)<input type="file" name="logo" accept="image/png,image/jpeg,image/webp"></label>
+    <img id="lt-logo-preview" class="lt-logo-preview" alt="" hidden>
+    <p class="lt-err" id="lt-logo-err" role="alert"></p>
+    <div class="lt-actions"><button type="button" class="btn primary" id="lt-print">Download PDF</button><button type="button" class="btn" id="lt-logo-clear">Remove logo</button></div>
+    <p class="fine">Download PDF opens your browser's print window. Choose Save as PDF as the destination.</p>
+  </form>
+  <article id="lt-letter" class="lt-letter" aria-live="polite"></article>
+</section>`;
+  const ld = { "@context": "https://schema.org", "@type": "WebPage", name: "Certification funding request letter", url: SITE + "letter/", isPartOf: { "@type": "WebSite", name: "cert/map", url: SITE } };
+  return page({
+    path: "letter/",
+    title: "Certification funding request letter (PDF, 5 languages) | cert/map",
+    description: "Generate a formal letter asking your employer to fund a cybersecurity certification, with the exam facts, price and renewal, in English, Spanish, Portuguese, French or German.",
+    body, ld, modified: latest, script: "assets/js/letter.js", imgSrc: "blob:",
+  });
+}
+
 // /sponsors/ was the earlier funding page; it now forwards to /donate/.
 function sponsorsRedirect() {
   return `<!doctype html>
@@ -1310,7 +1352,7 @@ function certPage(c) {
   <h1>${esc(c.name)} <span class="acro">${esc(c.acronym)}</span></h1>
   <p class="lead">${esc(c.description)}</p>
   <p>${esc(summary)}</p>
-  <p class="cta"><a class="btn primary" href="../map/#/cert/${c.id}">Open ${esc(c.acronym)} in the interactive roadmap</a> <a class="btn" href="${esc(c.url)}" rel="noopener noreferrer">Official ${esc(c.vendor)} page</a></p>
+  <p class="cta"><a class="btn primary" href="../map/#/cert/${c.id}">Open ${esc(c.acronym)} in the interactive roadmap</a> <a class="btn" href="${esc(c.url)}" rel="noopener noreferrer">Official ${esc(c.vendor)} page</a> <a class="btn" href="../letter/#${c.id}">Ask your employer to fund it</a></p>
   <h2>${esc(c.acronym)} cost, exam and renewal</h2>
   <dl class="facts">
 ${facts.map(([k, v]) => `    <div><dt>${k}</dt><dd>${v}</dd></div>`).join("\n")}
@@ -1490,6 +1532,8 @@ mkdirSync(join(ROOT, "sponsors"), { recursive: true });
 writeFileSync(join(ROOT, "sponsors", "index.html"), sponsorsRedirect());
 mkdirSync(join(ROOT, "donate"), { recursive: true });
 writeFileSync(join(ROOT, "donate", "index.html"), donatePage());
+mkdirSync(join(ROOT, "letter"), { recursive: true });
+writeFileSync(join(ROOT, "letter", "index.html"), letterPage());
 writeFileSync(join(ROOT, "llms-full.txt"), llmsFull());
 // Index for the site search (assets/js/search.js): only ids, names and existing pairs.
 writeFileSync(join(ROOT, "assets", "search-index.json"), JSON.stringify({

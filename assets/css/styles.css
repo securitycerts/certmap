@@ -1084,3 +1084,5 @@ textarea.gsticky-text::placeholder { color: rgba(42, 36, 16, .55); }
 .partner-cta:hover { color: var(--bg); text-decoration: none; filter: brightness(1.08); }
 .partner-cta:focus-visible { outline: 2px solid var(--partner); outline-offset: 2px; }
 .partner-fine { margin: 10px 0 0; max-width: none; font-size: 11.5px; color: var(--muted); text-align: start; }
+
+.drawer-letter { margin: 14px 0 4px; }
