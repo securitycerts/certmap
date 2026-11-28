@@ -91,11 +91,11 @@ function partnerCard(c) {
   const o = OFFERS.get(c.id);
   if (!o) return "";
   return `  <aside class="partner-card" aria-label="Partner offer: ${esc(o.name)}">
-    <div class="partner-top"><span class="partner-flag">Partner</span><span class="partner-disclosure">Affiliate link · cert/map earns a commission</span></div>
+    <div class="partner-top"><span class="partner-flag">Partner</span><span class="partner-disclosure">Affiliate link</span></div>
     <strong class="partner-title">${esc(c.acronym)} ${esc(o.what)} by ${esc(o.name)}</strong>
     <p class="partner-pitch">${esc(o.pitch)}</p>
     <a class="partner-cta" href="${esc(o.url)}" rel="sponsored noopener">${esc(o.cta)} →</a>
-    <p class="partner-fine">A partner pays cert/map when you buy through this link. It does not change what is listed, the order of the study plan or any price on this page.</p>
+    <p class="partner-fine">This offer does not change what is listed, the order of the study plan or any price on this page.</p>
   </aside>
 `;
 }
@@ -1080,7 +1080,7 @@ ${[...vendors].sort((a, b) => a.localeCompare(b)).join(", ")}.
 - [Dataset as JSON](${SITE}data/certs.json) and [as CSV](${SITE}data/certs.csv)
 - [Preparation resources (CSV)](${SITE}data/resources.csv): exam guides, courses, labs and books per certification, ${[...RESOURCES.values()].reduce((k, l) => k + l.length, 0)} links for ${RESOURCES.size} certifications
 - Study plans: ${RESOURCES.size} certifications have an ordered plan at \`${SITE}certs/plan-<id>.html\`, for example ${SITE}certs/plan-oscp.html
-- Partner links: some certifications show one clearly labelled partner offer (${Object.values(PARTNERS).map(p => p.name).join(", ") || "none"}, practice exams). These are affiliate links: cert/map earns a commission on a sale. They sit in their own card, never inside the study plan, and do not change what is listed or in what order. The list is in ${SITE}data/partner_links.csv
+- Partner links: some certifications show one clearly labelled partner offer (${Object.values(PARTNERS).map(p => p.name).join(", ") || "none"}, practice exams). These are affiliate links. They sit in their own card, never inside the study plan, and do not change what is listed or in what order. The list is in ${SITE}data/partner_links.csv
 - [Comparison pairs (CSV)](${SITE}data/comparisons.csv): the ${PAIRS.length} pairs that have a side-by-side page
 - Comparison pages exist in eight languages. English is under \`certs/\`; the others use the same file name under \`es/\`, \`fr/\`, \`de/\`, \`it/\`, \`ar/\`, \`ko/\` and \`he/\`, for example ${SITE}es/${PAIRS.length ? compareFile(PAIRS[0].a, PAIRS[0].b) : "compare-a-vs-b.html"}
 ${LISTS.map(l => `- [${l.name}](${SITE}certs/${listFile(l)}): ${listItems(l).length} certifications`).join("\n")}

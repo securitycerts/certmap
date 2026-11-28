@@ -140,7 +140,7 @@ The roadmap has a currency selector (USD by default) that converts prices, roadm
 
 ## Partner links
 
-Some certifications show one partner offer: practice exams from a training provider, through an affiliate link (cert/map earns a commission on a sale). The offer is a separate, labelled card after the study plan, links carry `rel="sponsored"`, and it never changes what is listed, the order of the plan or any price. Partners are described in `data/partners.json` (name, home link, short text) and linked per certification in `data/partner_links.csv` (`cert_id,partner,url,checked_at`), only where the partner has a course that can be bought today.
+Some certifications show one partner offer: practice exams from a training provider, through an affiliate link. The offer is a separate, labelled card after the study plan, links carry `rel="sponsored"`, and it never changes what is listed, the order of the plan or any price. Partners are described in `data/partners.json` (name, home link, short text) and linked per certification in `data/partner_links.csv` (`cert_id,partner,url,checked_at`), only where the partner has a course that can be bought today.
 
 ## Data accuracy
 

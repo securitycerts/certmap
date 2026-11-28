@@ -1,12 +1,12 @@
 import {
   LEVELS, LEVELS_DISPLAY, LEVEL_LABEL, LEVEL_ORDER, LEVEL_HOURS,
   fmtPrice, fmtLocalPrice, fmtAgo, isStale, slug,
-} from "./format.js?v=52377fb4";
-import { rateSource } from "./currency.js?v=52377fb4";
-import { el, svg } from "./dom.js?v=52377fb4";
-import { makeLogo } from "./logo.js?v=52377fb4";
-import { studyPlan } from "./data.js?v=52377fb4";
-import { orderByPrerequisite, pathSummary, pathTotals, NOTE_MAX } from "./paths.js?v=52377fb4";
+} from "./format.js?v=de3171dd";
+import { rateSource } from "./currency.js?v=de3171dd";
+import { el, svg } from "./dom.js?v=de3171dd";
+import { makeLogo } from "./logo.js?v=de3171dd";
+import { studyPlan } from "./data.js?v=de3171dd";
+import { orderByPrerequisite, pathSummary, pathTotals, NOTE_MAX } from "./paths.js?v=de3171dd";
 
 export { slug, fmtPrice };
 
@@ -395,7 +395,7 @@ export function renderDrawer(root, c, byId) {
     children.push(el("aside", { class: "partner-card", "aria-label": `Partner offer: ${offer.name}` },
       el("div", { class: "partner-top" },
         el("span", { class: "partner-flag", text: "Partner" }),
-        el("span", { class: "partner-disclosure", text: "Affiliate link · cert/map earns a commission" }),
+        el("span", { class: "partner-disclosure", text: "Affiliate link" }),
       ),
       el("strong", { class: "partner-title", text: `${c.acronym} ${offer.what} by ${offer.name}` }),
       el("p", { class: "partner-pitch", text: offer.pitch }),

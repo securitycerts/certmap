@@ -20,7 +20,7 @@ cert/map is a community-maintained reference for the cybersecurity certification
 - [Dataset as JSON](https://certmap.dev/data/certs.json) and [as CSV](https://certmap.dev/data/certs.csv)
 - [Preparation resources (CSV)](https://certmap.dev/data/resources.csv): exam guides, courses, labs and books per certification, 655 links for 79 certifications
 - Study plans: 79 certifications have an ordered plan at `https://certmap.dev/certs/plan-<id>.html`, for example https://certmap.dev/certs/plan-oscp.html
-- Partner links: some certifications show one clearly labelled partner offer (Certsqill, practice exams). These are affiliate links: cert/map earns a commission on a sale. They sit in their own card, never inside the study plan, and do not change what is listed or in what order. The list is in https://certmap.dev/data/partner_links.csv
+- Partner links: some certifications show one clearly labelled partner offer (Certsqill, practice exams). These are affiliate links. They sit in their own card, never inside the study plan, and do not change what is listed or in what order. The list is in https://certmap.dev/data/partner_links.csv
 - [Comparison pairs (CSV)](https://certmap.dev/data/comparisons.csv): the 76 pairs that have a side-by-side page
 - Comparison pages exist in eight languages. English is under `certs/`; the others use the same file name under `es/`, `fr/`, `de/`, `it/`, `ar/`, `ko/` and `he/`, for example https://certmap.dev/es/compare-net-plus-vs-ccna.html
 - [Beginner cybersecurity certifications](https://certmap.dev/certs/list-beginner.html): 95 certifications
