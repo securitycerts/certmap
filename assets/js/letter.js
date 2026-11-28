@@ -258,7 +258,9 @@
     out.replaceChildren();
     const font = ["serif", "book", "sans"].includes(form.font.value) ? form.font.value : "serif";
     const paper = ["a4", "letter", "legal"].includes(form.paper.value) ? form.paper.value : "a4";
-    out.className = `lt-letter font-${font} paper-${paper}`;
+    const size = ["10", "11", "12", "13", "14"].includes(form.size.value) ? form.size.value : "12";
+    const align = form.align.value === "justify" ? "justify" : "left";
+    out.className = `lt-letter font-${font} paper-${paper} size-${size} align-${align}`;
     if (!c) return;
     const add = (tag, text, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; out.append(e); return e; };
 
@@ -344,6 +346,8 @@
       enhanceSelect(form.lang, { search: true, placeholder: "Search language" });
       enhanceSelect(form.font);
       enhanceSelect(form.paper);
+      enhanceSelect(form.size);
+      enhanceSelect(form.align);
     }).catch(() => {});
   }).catch(() => { out.textContent = "The certification list could not be loaded."; });
 })();

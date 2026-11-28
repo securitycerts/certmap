@@ -970,6 +970,12 @@ function letterPage() {
     <label>Typeface<select name="font">
       <option value="serif">Serif (Georgia, Times)</option><option value="book">Book (Palatino, Garamond)</option><option value="sans">Sans serif (Helvetica, Arial)</option>
     </select></label>
+    <label>Text size<select name="size">
+      <option value="10">10 pt</option><option value="11">11 pt</option><option value="12" selected>12 pt</option><option value="13">13 pt</option><option value="14">14 pt</option>
+    </select></label>
+    <label>Alignment<select name="align">
+      <option value="left">Left aligned</option><option value="justify">Justified</option>
+    </select></label>
     <label>Paper size<select name="paper">
       <option value="a4">A4 (210 × 297 mm)</option><option value="letter">US Letter (8.5 × 11 in)</option><option value="legal">US Legal (8.5 × 14 in)</option>
     </select></label>

@@ -434,3 +434,9 @@ ol.terms li { margin-bottom: 7px; max-width: 78ch; }
 }
 .lt-intro .lead { max-width: none; }
 .hero.lt-intro .lead { max-width: none; }
+.lt-letter.size-10 { font-size: 10pt; } .lt-letter.size-11 { font-size: 11pt; } .lt-letter.size-12 { font-size: 12pt; }
+.lt-letter.size-13 { font-size: 13pt; } .lt-letter.size-14 { font-size: 14pt; }
+.lt-letter.align-justify p { text-align: justify; }
+.lt-letter.align-justify .lt-date { text-align: right; }
+.lt-letter.align-justify .lt-subject, .lt-letter.align-justify .lt-to, .lt-letter.align-justify .lt-signer, .lt-letter.align-justify .lt-sign { text-align: left; }
+@media print { .lt-letter.size-10 { font-size: 10pt; } .lt-letter.size-11 { font-size: 11pt; } .lt-letter.size-12 { font-size: 12pt; } .lt-letter.size-13 { font-size: 13pt; } .lt-letter.size-14 { font-size: 14pt; } }

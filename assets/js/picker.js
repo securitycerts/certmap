@@ -3,7 +3,7 @@
 // no-script); the picker only replaces how it looks and is used. A picker with
 // `search` gets a filter box, used for long lists such as currencies.
 
-import { el } from "./dom.js?v=1043363f";
+import { el } from "./dom.js?v=3ab0852d";
 
 let open = null; // the picker whose list is showing
 
