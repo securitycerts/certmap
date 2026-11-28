@@ -1,12 +1,12 @@
 import {
   LEVELS, LEVELS_DISPLAY, LEVEL_LABEL, LEVEL_ORDER, LEVEL_HOURS,
   fmtPrice, fmtLocalPrice, fmtAgo, isStale, slug,
-} from "./format.js?v=cf4b8044";
-import { rateSource } from "./currency.js?v=cf4b8044";
-import { el, svg } from "./dom.js?v=cf4b8044";
-import { makeLogo } from "./logo.js?v=cf4b8044";
-import { studyPlan } from "./data.js?v=cf4b8044";
-import { orderByPrerequisite, pathSummary, pathTotals, NOTE_MAX } from "./paths.js?v=cf4b8044";
+} from "./format.js?v=ab5a37a8";
+import { rateSource } from "./currency.js?v=ab5a37a8";
+import { el, svg } from "./dom.js?v=ab5a37a8";
+import { makeLogo } from "./logo.js?v=ab5a37a8";
+import { studyPlan } from "./data.js?v=ab5a37a8";
+import { orderByPrerequisite, pathSummary, pathTotals, NOTE_MAX } from "./paths.js?v=ab5a37a8";
 
 export { slug, fmtPrice };
 

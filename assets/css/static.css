@@ -474,3 +474,7 @@ ol.terms li { margin-bottom: 7px; max-width: 78ch; }
 .lt-row-wide { grid-template-columns: minmax(0, 1fr) 104px; }
 .lt-form select[name=logopick] + .picker, .lt-field .picker { display: block; width: 100%; }
 .lt-file[hidden] { display: none; }
+
+.lt-stage { max-height: none !important; overflow: hidden !important; margin: 0 auto; max-width: 100%; box-shadow: 0 12px 40px rgba(0,0,0,.35); border-radius: 2px; }
+.lt-letter { box-shadow: none; }
+@media print { .lt-stage { width: auto !important; box-shadow: none; } }

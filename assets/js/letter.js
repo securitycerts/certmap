@@ -312,11 +312,16 @@
   function fit() {
     if (!stage) return;
     out.style.transform = "none";
-    const k = Math.min(1, stage.clientWidth / out.offsetWidth);
+    // Fit the whole page: the column width, and on wide screens the window height too.
+    const wide = window.matchMedia("(min-width: 981px)").matches;
+    const byH = wide ? (window.innerHeight - 110) / out.offsetHeight : 1;
+    const k = Math.max(0.3, Math.min(1, stage.parentElement.clientWidth / out.offsetWidth, byH));
     out.style.transform = `scale(${k})`;
     stage.style.height = Math.ceil(out.offsetHeight * k) + "px";
+    stage.style.width = Math.ceil(out.offsetWidth * k) + "px";
   }
-  if (stage && "ResizeObserver" in window) new ResizeObserver(fit).observe(stage);
+  if (stage && "ResizeObserver" in window) new ResizeObserver(fit).observe(stage.parentElement);
+  window.addEventListener("resize", fit);
   window.addEventListener("beforeprint", () => { out.style.transform = "none"; });
   window.addEventListener("afterprint", fit);
 
