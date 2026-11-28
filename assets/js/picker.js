@@ -3,7 +3,7 @@
 // no-script); the picker only replaces how it looks and is used. A picker with
 // `search` gets a filter box, used for long lists such as currencies.
 
-import { el } from "./dom.js?v=415d871a";
+import { el } from "./dom.js?v=bf168f51";
 
 let open = null; // the picker whose list is showing
 
@@ -25,7 +25,7 @@ export function enhanceSelect(select, { search = false, label = o => o.textConte
   const text = el("span", { class: "picker-text" });
   button.append(text, el("span", { class: "picker-chev", "aria-hidden": "true" }));
   const list = el("ul", { class: "picker-list", role: "listbox", tabindex: "-1" });
-  const input = search ? el("input", { type: "search", class: "picker-search", placeholder, "aria-label": placeholder, autocomplete: "off", spellcheck: "false" }) : null;
+  const input = search ? el("input", { type: "search", class: "picker-search", placeholder, maxlength: "60", "aria-label": placeholder, autocomplete: "off", spellcheck: "false" }) : null;
   const pop = el("div", { class: "picker-pop", hidden: true }, ...(input ? [input] : []), list);
   select.after(wrap);
   wrap.append(select, button, pop);

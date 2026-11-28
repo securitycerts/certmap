@@ -1,8 +1,8 @@
 // Short confirmation messages ("Link copied"). The host is an aria-live region
 // so screen readers announce them too.
 
-import { el } from "./dom.js?v=415d871a";
-import { toastIn, toastOut } from "./motion.js?v=415d871a";
+import { el } from "./dom.js?v=bf168f51";
+import { toastIn, toastOut } from "./motion.js?v=bf168f51";
 
 const LIFETIME = 2200;
 let host = null;

@@ -63,14 +63,13 @@ try {
 const ARS_CARD_TAX = {
   pct: 30,
   name: "tax on card payments abroad",
-  rule: "card tax",
 };
 try {
   const t = await get("https://dolarapi.com/v1/dolares/oficial");
   if (!(t.venta > 0)) throw new Error("no venta");
   rates.per_usd.ARS = Math.round(t.venta * (1 + ARS_CARD_TAX.pct / 100) * 100) / 100;
   rates.ars = {
-    kind: "card rate", official: t.venta, tax_pct: ARS_CARD_TAX.pct, tax: ARS_CARD_TAX.name, rule: ARS_CARD_TAX.rule,
+    kind: "card rate", official: t.venta, tax_pct: ARS_CARD_TAX.pct, tax: ARS_CARD_TAX.name,
     source: "DolarApi (official selling rate)", url: "https://dolarapi.com/", date: String(t.fechaActualizacion || "").slice(0, 10),
   };
 } catch (err) {

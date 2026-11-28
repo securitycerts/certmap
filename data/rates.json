@@ -43,7 +43,6 @@
   "official": 1620,
   "tax_pct": 30,
   "tax": "tax on card payments abroad",
-  "rule": "card tax",
   "source": "DolarApi (official selling rate)",
   "url": "https://dolarapi.com/",
   "date": "2026-11-27"

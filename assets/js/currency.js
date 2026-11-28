@@ -65,7 +65,7 @@ export function rateSource() {
   if (!RATES || CODE === "USD") return "";
   if (CODE === "ARS" && RATES.ars?.official) {
     const a = RATES.ars;
-    return `Card rate: official ${fmtMoney(a.official)} + ${a.tax_pct}% ${a.rule} = ${fmtMoney(RATES.per_usd.ARS)} per US$1 (${a.date})`;
+    return `Card rate: official ${fmtMoney(a.official)} + ${a.tax_pct}% tax = ${fmtMoney(RATES.per_usd.ARS)} per US$1 (${a.date})`;
   }
   return `European Central Bank rate of ${RATES.date}`;
 }

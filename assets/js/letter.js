@@ -269,11 +269,11 @@
     const logo = $("lt-logo-preview");
     if (logo && logo.getAttribute("src") && !logo.hidden) { const img = document.createElement("img"); img.src = logo.src; img.alt = ""; img.className = "lt-logo"; out.append(img); }
 
-    const place = clean(form.place.value, 80);
+    const place = clean(form.place.value, 60);
     const date = new Intl.DateTimeFormat(L.locale, { dateStyle: "long" }).format(new Date());
     add("p", place ? `${place}, ${date}` : date, "lt-date");
 
-    const rName = clean(form.rname.value, 120), rRole = clean(form.rrole.value, 120), org = clean(form.org.value, 120);
+    const rName = clean(form.rname.value, 100), rRole = clean(form.rrole.value, 100), org = clean(form.org.value, 100);
     const to = [rName, rRole, org].filter(Boolean);
     if (to.length) { const p = document.createElement("p"); p.className = "lt-to"; to.forEach((t, i) => { if (i) p.append(document.createElement("br")); p.append(t); }); out.append(p); }
 
@@ -288,7 +288,7 @@
     const price = c.price_original && c.currency && c.currency !== "USD" ? money(c.price_original, c.currency, L.locale) : c.price_usd ? money(c.price_usd, "USD", L.locale) : "";
     add("p", [price ? L.cost(price) : "", c.validity_years ? L.valid(c.validity_years) : "", c.renewal_cost ? L.renew(money(c.renewal_cost, "USD", L.locale)) : "", c.dod_8140 ? L.dod : ""].filter(Boolean).join(" "));
 
-    const links = [safeUrl(c.url), ...form.links.value.split(/\s+/).map(safeUrl)].filter(Boolean).filter((u, i, a) => a.indexOf(u) === i).slice(0, 8);
+    const links = [safeUrl(c.url), ...form.links.value.slice(0, 1000).split(/\s+/).filter(u => u.length <= 300).map(safeUrl)].filter(Boolean).filter((u, i, a) => a.indexOf(u) === i).slice(0, 8);
     if (links.length) {
       add("p", L.linksIntro);
       const ul = document.createElement("ul"); ul.className = "lt-links";
@@ -299,7 +299,7 @@
     add("p", L.commit);
     add("p", L.close);
     add("p", L.sign, "lt-sign");
-    const name = clean(form.name.value, 120), role = clean(form.role.value, 120);
+    const name = clean(form.name.value, 100), role = clean(form.role.value, 100);
     if (name || role) { const p = document.createElement("p"); p.className = "lt-signer"; [name, role].filter(Boolean).forEach((t, i) => { if (i) p.append(document.createElement("br")); p.append(t); }); out.append(p); }
 
     requestAnimationFrame(fit);

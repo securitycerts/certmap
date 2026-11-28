@@ -1,4 +1,4 @@
-import { fmtPrice, fmtLocalPrice } from "./format.js?v=415d871a";
+import { fmtPrice, fmtLocalPrice } from "./format.js?v=bf168f51";
 
 const DELAY = 450;
 const HIDE_DELAY = 80;

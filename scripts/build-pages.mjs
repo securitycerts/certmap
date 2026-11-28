@@ -968,16 +968,16 @@ function letterPage() {
       <option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option>
     </select></label></div>
     <fieldset><legend>From</legend>
-      <div class="lt-row"><label>Your name<input name="name" maxlength="120"></label>
-      <label>Your role<input name="role" maxlength="120"></label></div>
-      <label>City<input name="place" maxlength="80"></label>
+      <div class="lt-row"><label>Your name<input name="name" maxlength="100"></label>
+      <label>Your role<input name="role" maxlength="100"></label></div>
+      <label>City<input name="place" maxlength="60"></label>
     </fieldset>
     <fieldset><legend>To</legend>
-      <div class="lt-row"><label>Recipient name<input name="rname" maxlength="120"></label>
-      <label>Recipient role<input name="rrole" maxlength="120"></label></div>
-      <label>Organisation<input name="org" maxlength="120"></label>
+      <div class="lt-row"><label>Recipient name<input name="rname" maxlength="100"></label>
+      <label>Recipient role<input name="rrole" maxlength="100"></label></div>
+      <label>Organisation<input name="org" maxlength="100"></label>
     </fieldset>
-    <label>Links to include (one per line, http or https)<textarea name="links" rows="2" maxlength="1500" spellcheck="false"></textarea></label>
+    <label>Links to include (one per line, http or https)<textarea name="links" rows="2" maxlength="1000" spellcheck="false"></textarea></label>
     <div class="lt-field"><span class="lt-label">Certification logo (optional)</span>
       <div class="lt-file" id="lt-file-row"><label class="btn" for="lt-logo">Choose image</label><input type="file" id="lt-logo" name="logo" accept="image/png,image/webp,image/jpeg"><span class="lt-file-name" id="lt-file-name">No image</span></div>
       <p class="lt-hint">Upload your own image. Use a PNG or WebP with a transparent background. You are responsible for having the right to use any logo you add.</p>
