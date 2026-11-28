@@ -1,12 +1,12 @@
 import {
   LEVELS, LEVELS_DISPLAY, LEVEL_LABEL, LEVEL_ORDER, LEVEL_HOURS,
   fmtPrice, fmtLocalPrice, fmtAgo, isStale, slug,
-} from "./format.js?v=960c8ce7";
-import { rateSource } from "./currency.js?v=960c8ce7";
-import { el, svg } from "./dom.js?v=960c8ce7";
-import { makeLogo } from "./logo.js?v=960c8ce7";
-import { studyPlan } from "./data.js?v=960c8ce7";
-import { orderByPrerequisite, pathSummary, pathTotals, NOTE_MAX } from "./paths.js?v=960c8ce7";
+} from "./format.js?v=52377fb4";
+import { rateSource } from "./currency.js?v=52377fb4";
+import { el, svg } from "./dom.js?v=52377fb4";
+import { makeLogo } from "./logo.js?v=52377fb4";
+import { studyPlan } from "./data.js?v=52377fb4";
+import { orderByPrerequisite, pathSummary, pathTotals, NOTE_MAX } from "./paths.js?v=52377fb4";
 
 export { slug, fmtPrice };
 
@@ -386,6 +386,20 @@ export function renderDrawer(root, c, byId) {
         ))),
       )),
       el("a", { class: "prep-more", href: new URL(`../../certs/plan-${c.id}.html`, import.meta.url).href, text: "Open the full study plan" }),
+    ));
+  }
+
+  // A partner offer sits after the study plan, set apart and labelled as such.
+  const offer = _dataRef?.partnerOffers?.get(c.id);
+  if (offer) {
+    children.push(el("aside", { class: "partner-card", "aria-label": `Partner offer: ${offer.name}` },
+      el("div", { class: "partner-top" },
+        el("span", { class: "partner-flag", text: "Partner" }),
+        el("span", { class: "partner-disclosure", text: "Affiliate link · cert/map earns a commission" }),
+      ),
+      el("strong", { class: "partner-title", text: `${c.acronym} ${offer.what} by ${offer.name}` }),
+      el("p", { class: "partner-pitch", text: offer.pitch }),
+      el("a", { class: "partner-cta", href: offer.url, target: "_blank", rel: "sponsored noopener", text: `${offer.cta} →` }),
     ));
   }
 

@@ -82,6 +82,23 @@ const table = file => tableFromCSV(readFileSync(join(ROOT, "data", file), "utf8"
 const RESOURCES = groupResources(table("resources.csv"), byId);
 const PAIR_ROWS = table("comparisons.csv").filter(r => byId.has(r.a) && byId.has(r.b) && r.a !== r.b);
 const VERSUS = groupComparisons(PAIR_ROWS, byId);
+// Partner offers (affiliate links), shown in their own labelled card.
+const PARTNERS = existsSync(join(ROOT, "data", "partners.json")) ? JSON.parse(readFileSync(join(ROOT, "data", "partners.json"), "utf8")) : {};
+const OFFERS = new Map((existsSync(join(ROOT, "data", "partner_links.csv")) ? table("partner_links.csv") : [])
+  .filter(r => byId.has(r.cert_id) && PARTNERS[r.partner] && /^https:\/\//.test(r.url))
+  .map(r => [r.cert_id, { ...PARTNERS[r.partner], id: r.partner, url: r.url }]));
+function partnerCard(c) {
+  const o = OFFERS.get(c.id);
+  if (!o) return "";
+  return `  <aside class="partner-card" aria-label="Partner offer: ${esc(o.name)}">
+    <div class="partner-top"><span class="partner-flag">Partner</span><span class="partner-disclosure">Affiliate link · cert/map earns a commission</span></div>
+    <strong class="partner-title">${esc(c.acronym)} ${esc(o.what)} by ${esc(o.name)}</strong>
+    <p class="partner-pitch">${esc(o.pitch)}</p>
+    <a class="partner-cta" href="${esc(o.url)}" rel="sponsored noopener">${esc(o.cta)} →</a>
+    <p class="partner-fine">A partner pays cert/map when you buy through this link. It does not change what is listed, the order of the study plan or any price on this page.</p>
+  </aside>
+`;
+}
 const PAIRS = [...new Map(PAIR_ROWS.map(r => [[r.a, r.b].sort().join("|"), r])).values()];
 
 function page({ path, title, description, body, ld, modified, image = "assets/og.png", root = false, script = "", T = LANGS.en, alternates = [] }) {
@@ -264,7 +281,7 @@ function planPage(c) {
   <p class="cta"><a class="btn primary" href="../map/#/cert/${c.id}">Open ${esc(c.acronym)} in the interactive roadmap</a> <a class="btn" href="${c.id}.html">${esc(c.acronym)} cost, exam and renewal</a></p>
   <nav class="toc">${plan.map(ph => `<a href="#${ph.id}">${T.phases[{ know: 0, learn: 1, practice: 2, test: 3 }[ph.id]]} <small>${ph.items.length}</small></a>`).join(" ")}</nav>
 ${planPhases(c, T, { fold: false })}
-  <p class="fine">${esc(T.resNote)} Each link was opened when it was added. Exam price: ${esc(priceOf(c))}.</p>
+${partnerCard(c)}  <p class="fine">${esc(T.resNote)} Each link was opened when it was added. Exam price: ${esc(priceOf(c))}.</p>
 ${versusHtml(c)}</article>`;
   const ld = [
     { "@context": "https://schema.org", "@type": "ItemList", name: `${c.acronym} study plan`, numberOfItems: list.length,
@@ -875,7 +892,7 @@ function donateSection() {
   <h2>Independent by design</h2>
   <div class="support">
     <div>
-      <strong>No ads, no tracking, no sponsors deciding what is listed</strong>
+      <strong>No ads, no tracking, nobody paying to change what is listed</strong>
       <span>cert/map is free and open source. If it helped you plan or pass a certification, you can support it with a private donation in Zcash.</span>
     </div>
     <a class="btn" href="../donate/">Donate</a>
@@ -898,7 +915,7 @@ function donatePage() {
 <section class="hero left">
   <p class="kicker">Support cert/map</p>
   <h1>Donate privately with Zcash</h1>
-  <p class="lead">cert/map is free, open source and has no ads, trackers or sponsors. Donations keep the data checked and current. They go to a shielded Zcash address, so the amount and the sender stay private.</p>
+  <p class="lead">cert/map is free, open source and has no ads or trackers. Donations keep the data checked and current. They go to a shielded Zcash address, so the amount and the sender stay private.</p>
   ${donateBox()}
 </section>
 <section class="block">
@@ -916,7 +933,7 @@ ${qa.map(([q, a]) => `    <details><summary>${esc(q)}</summary><p>${esc(a)}</p><
   return page({
     path: "donate/",
     title: "Donate to cert/map privately with Zcash | cert/map",
-    description: "Support cert/map, the free and open-source cybersecurity certification roadmap, with a private donation to a shielded Zcash address. No ads, no tracking, no sponsors.",
+    description: "Support cert/map, the free and open-source cybersecurity certification roadmap, with a private donation to a shielded Zcash address. No ads and no tracking.",
     body, ld, modified: latest, script: ZCASH ? "assets/js/donate.js" : "",
   });
 }
@@ -1063,6 +1080,7 @@ ${[...vendors].sort((a, b) => a.localeCompare(b)).join(", ")}.
 - [Dataset as JSON](${SITE}data/certs.json) and [as CSV](${SITE}data/certs.csv)
 - [Preparation resources (CSV)](${SITE}data/resources.csv): exam guides, courses, labs and books per certification, ${[...RESOURCES.values()].reduce((k, l) => k + l.length, 0)} links for ${RESOURCES.size} certifications
 - Study plans: ${RESOURCES.size} certifications have an ordered plan at \`${SITE}certs/plan-<id>.html\`, for example ${SITE}certs/plan-oscp.html
+- Partner links: some certifications show one clearly labelled partner offer (${Object.values(PARTNERS).map(p => p.name).join(", ") || "none"}, practice exams). These are affiliate links: cert/map earns a commission on a sale. They sit in their own card, never inside the study plan, and do not change what is listed or in what order. The list is in ${SITE}data/partner_links.csv
 - [Comparison pairs (CSV)](${SITE}data/comparisons.csv): the ${PAIRS.length} pairs that have a side-by-side page
 - Comparison pages exist in eight languages. English is under \`certs/\`; the others use the same file name under \`es/\`, \`fr/\`, \`de/\`, \`it/\`, \`ar/\`, \`ko/\` and \`he/\`, for example ${SITE}es/${PAIRS.length ? compareFile(PAIRS[0].a, PAIRS[0].b) : "compare-a-vs-b.html"}
 ${LISTS.map(l => `- [${l.name}](${SITE}certs/${listFile(l)}): ${listItems(l).length} certifications`).join("\n")}
@@ -1285,7 +1303,7 @@ ${facts.map(([k, v]) => `    <div><dt>${k}</dt><dd>${v}</dd></div>`).join("\n")}
 ${c.tags.length ? `  <p class="tags">${c.tags.map(t => `<a href="../map/?tag=${encodeURIComponent(t)}">${esc(t)}</a>`).join(" ")}</p>\n` : ""}${related.length ? `  <h2>Other ${esc(c.domain)} certifications</h2>
   <ul class="related">
 ${related.map(o => `    <li>${certLink(o)} <span>${esc(o.vendor)}, ${LEVEL_LABEL[o.level]}, ${esc(priceOf(o))}</span></li>`).join("\n")}
-  </ul>\n` : ""}${prepHtml(c)}${versusHtml(c)}</article>`;
+  </ul>\n` : ""}${prepHtml(c)}${partnerCard(c)}${versusHtml(c)}</article>`;
 
   const ld = [
     {

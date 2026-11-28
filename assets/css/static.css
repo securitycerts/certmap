@@ -5,7 +5,7 @@
 :root {
   --bg: #0b0d12; --panel: #13171f; --border: #232a37; --border-strong: #2e3645;
   --text: #e6e8ec; --text-dim: #b3b9c5; --muted: #7d8595;
-  --accent: #8aa9d4; --accent-strong: #a8c1e6; --accent-soft: rgba(138, 169, 212, .12);
+  --accent: #8aa9d4; --accent-strong: #a8c1e6; --accent-soft: rgba(138, 169, 212, .12); --partner: #d8b26a;
   --mono: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, monospace;
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
@@ -13,7 +13,7 @@
   :root {
     --bg: #f7f8fa; --panel: #ffffff; --border: #e3e6ec; --border-strong: #cdd2dc;
     --text: #161a22; --text-dim: #3e4654; --muted: #6a7280;
-    --accent: #3f6ea4; --accent-strong: #2c558a; --accent-soft: rgba(63, 110, 164, .1);
+    --accent: #3f6ea4; --accent-strong: #2c558a; --accent-soft: rgba(63, 110, 164, .1); --partner: #9a6a12;
   }
 }
 
@@ -289,3 +289,25 @@ ol.terms li { margin-bottom: 7px; max-width: 78ch; }
 .donate-qr figcaption { margin-top: 8px; font-size: 12px; color: var(--muted); text-align: center; }
 .donate-main { min-width: 0; }
 @media (max-width: 640px) { .donate-box.has-qr { grid-template-columns: 1fr; } .donate-qr { justify-self: center; } }
+
+/* ---------- PARTNER CARD ----------
+   A paid offer, so it looks different from the editorial study plan on purpose:
+   its own warm accent, a "Partner" flag and the disclosure in the first line. */
+.partner-card {
+  position: relative; margin: 18px 0 6px; padding: 16px 18px 14px;
+  border: 1px solid color-mix(in srgb, var(--partner) 45%, var(--border));
+  border-radius: 12px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--partner) 10%, transparent), transparent 60%), var(--panel);
+}
+.partner-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 8px; }
+.partner-flag { font: 700 10.5px var(--sans); letter-spacing: .1em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; color: var(--bg); background: var(--partner); }
+.partner-disclosure { font-size: 11.5px; color: var(--muted); }
+.partner-title { display: block; font-size: 15.5px; line-height: 1.35; color: var(--text); }
+.partner-pitch { margin: 6px 0 12px; max-width: none; font-size: 13.5px; line-height: 1.55; color: var(--text-dim); text-align: start; }
+.partner-cta {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; font-size: 13px; font-weight: 600;
+  color: var(--bg); background: var(--partner); border-radius: 8px; text-decoration: none;
+}
+.partner-cta:hover { color: var(--bg); text-decoration: none; filter: brightness(1.08); }
+.partner-cta:focus-visible { outline: 2px solid var(--partner); outline-offset: 2px; }
+.partner-fine { margin: 10px 0 0; max-width: none; font-size: 11.5px; color: var(--muted); text-align: start; }

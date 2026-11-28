@@ -144,6 +144,19 @@ export function groupComparisons(rows, byId) {
   return out;
 }
 
+// Partner offers by cert id: { partner, url } joined with the partner's own
+// text from data/partners.json. Kept apart from the study plan so a paid link
+// is never mixed into the editorial steps.
+export function groupPartners(rows, partners, byId) {
+  const out = new Map();
+  for (const r of rows) {
+    const p = partners?.[r.partner];
+    if (!p || !byId.has(r.cert_id) || !/^https:\/\//.test(r.url || "")) continue;
+    out.set(r.cert_id, { ...p, id: r.partner, url: r.url });
+  }
+  return out;
+}
+
 async function optionalTable(path) {
   try {
     const res = await fetch(new URL(path, import.meta.url), { cache: "no-cache" });
@@ -160,9 +173,11 @@ export async function loadData() {
   const certs = rowsToCerts(parseCSV(text));
   const meta = buildMeta(certs);
   const byId = new Map(certs.map(c => [c.id, c]));
-  const [resources, comparisons] = await Promise.all([
+  const [resources, comparisons, partnerRows, partners] = await Promise.all([
     optionalTable("../../data/resources.csv"),
     optionalTable("../../data/comparisons.csv"),
+    optionalTable("../../data/partner_links.csv"),
+    fetch(new URL("../../data/partners.json", import.meta.url), { cache: "no-cache" }).then(r => (r.ok ? r.json() : {})).catch(() => ({})),
   ]);
-  return { certs, meta, byId, resources: groupResources(resources, byId), comparisons: groupComparisons(comparisons, byId) };
+  return { certs, meta, byId, resources: groupResources(resources, byId), comparisons: groupComparisons(comparisons, byId), partnerOffers: groupPartners(partnerRows, partners, byId) };
 }

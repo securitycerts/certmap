@@ -100,6 +100,23 @@ function validateExtras(ids) {
       if ((r[o] || "").trim() !== "" && (r[usd] || "").trim() === "") errors.push(`certs.csv [${r[id]}]: run node scripts/rates.mjs to fill price_usd`);
     }
   }
+  // Partner links: known cert and partner, https, and the partner's tracking parameter.
+  const plRows = read("partner_links.csv");
+  if (plRows) {
+    let partners = {};
+    try { partners = JSON.parse(readFileSync(join(__dirname, "..", "data", "partners.json"), "utf8")); } catch { errors.push("partners.json is missing or invalid"); }
+    const h = plRows.shift().map(x => x.trim());
+    const at = k => h.indexOf(k);
+    const seenPl = new Set();
+    for (const r of plRows.filter(r => r.length > 1)) {
+      const [id, partner, url] = [r[at("cert_id")], r[at("partner")], r[at("url")]].map(v => (v || "").trim());
+      if (!ids.has(id)) errors.push(`partner_links.csv: unknown cert "${id}"`);
+      if (!partners[partner]) errors.push(`partner_links.csv [${id}]: unknown partner "${partner}"`);
+      if (!/^https:\/\/[^\s]+[?&]ref=certmap(&|$)/.test(url)) errors.push(`partner_links.csv [${id}]: url must be https and carry ref=certmap`);
+      if (seenPl.has(id)) errors.push(`partner_links.csv: "${id}" listed twice`);
+      seenPl.add(id);
+    }
+  }
   return { errors, pairs, resources };
 }
 

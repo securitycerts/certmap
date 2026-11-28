@@ -138,6 +138,10 @@ Each price is stored as the vendor publishes it. Rows priced in pounds or euros 
 
 The roadmap has a currency selector (USD by default) that converts prices, roadmap totals, shared links and exports into about 30 currencies. For the Argentine peso it uses the card rate: the official selling rate from [DolarApi](https://dolarapi.com) plus the card tax set in `ARS_CARD_TAX` in `scripts/rates.mjs` (30%, card tax). Change that constant when the rule changes.
 
+## Partner links
+
+Some certifications show one partner offer: practice exams from a training provider, through an affiliate link (cert/map earns a commission on a sale). The offer is a separate, labelled card after the study plan, links carry `rel="sponsored"`, and it never changes what is listed, the order of the plan or any price. Partners are described in `data/partners.json` (name, home link, short text) and linked per certification in `data/partner_links.csv` (`cert_id,partner,url,checked_at`), only where the partner has a course that can be bought today.
+
 ## Data accuracy
 
 The dataset is community-maintained. Most vendors do not publish their exam fees on the public certification pages; figures in `data/certs.csv` are the last known list prices in USD, sourced from official vendor pages where possible and approximate otherwise. Treat the prices as guidance and confirm with the vendor before paying.
@@ -162,7 +166,7 @@ The limits live in one place, `API_LIMITS` in `scripts/build-pages.mjs`; change 
 
 ## Donations
 
-cert/map is free, open source and has no ads, trackers or sponsors. It takes donations in Zcash at [certmap.dev/donate](https://certmap.dev/donate/), to a shielded address so the amount and the donor stay private.
+cert/map is free, open source and has no ads or trackers. It takes donations in Zcash at [certmap.dev/donate](https://certmap.dev/donate/), to a shielded address so the amount and the donor stay private.
 
 The address is in `data/donate.json` (`{ "zcash": "..." }`); change it there, run `npm run qr` to redraw the QR code (`assets/donate-qr.svg`) and then `node scripts/build-pages.mjs`. Only shielded addresses are accepted (`u1...` unified or `zs1...` Sapling); a transparent `t...` address stops the build. `/sponsors/` forwards to `/donate/`.
 

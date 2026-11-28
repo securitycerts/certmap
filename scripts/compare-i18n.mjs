@@ -45,7 +45,7 @@ export const LANGS = {
       planNote: 'In order, from the first thing to read to the last check before the exam.',
       resource: { guide: "Exam guide", course: "Course", lab: "Lab", practice: "Practice questions", repo: "Open source", reading: "Reading", book: "Book" },
       official: "official", freeTag: "free", sponsored: "Sponsored",
-      resNote: "Links go to the providers' own pages. cert/map receives nothing for them unless an entry is marked as sponsored.",
+      resNote: "Links go to the providers' own pages. cert/map receives nothing for them unless an entry is marked as sponsored or partner.",
       priceDiff: (lo, plo, hi, phi, d) => `${lo} is the cheaper exam: ${plo} against ${phi} for ${hi}, a difference of ${d}.`,
       priceSame: p => `Both exams cost ${p}.`,
       priceOne: (k, p, u) => `${k} costs ${p}. No standalone price is published for ${u}.`,
