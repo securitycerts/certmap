@@ -442,7 +442,7 @@ ${list.map(d => `    <li>${esc(d)}</li>`).join("\n")}
 ${T.hCovers ? `  <h2>${T.hCovers}</h2>
   <p><strong>${esc(a.acronym)}.</strong> ${esc(a.description)}</p>
   <p><strong>${esc(b.acronym)}.</strong> ${esc(b.description)}</p>
-` : ""}${prepHtml(a, T)}${prepHtml(b, T)}  <h2>${T.hQuestions}</h2>
+` : ""}${prepHtml(a, T)}${partnerCard(a)}${prepHtml(b, T)}${partnerCard(b)}  <h2>${T.hQuestions}</h2>
   <div class="faq">
 ${qa.map(([q, ans]) => `    <details><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join("\n")}
   </div>
@@ -869,13 +869,26 @@ const ZCASH = (() => {
 })();
 if (!ZCASH) console.warn("data/donate.json has no Zcash address: the donation page is built without one.");
 
+// Totals written by .github/workflows/donations.yml (only two numbers, never transactions).
+const DONATIONS = (() => { try { return JSON.parse(readFileSync(join(ROOT, "data", "donations.json"), "utf8")); } catch { return null; } })();
+function donateTotal() {
+  const d = DONATIONS;
+  if (!d || !(d.received_zec >= 0)) return "";
+  const usd = v => (d.zec_usd > 0 ? ` <span class="donate-usd">(about $${Math.round(v * d.zec_usd).toLocaleString("en-US")})</span>` : "");
+  return `    <dl class="donate-total">
+      <div><dt>Received so far</dt><dd>${d.received_zec} ZEC${usd(d.received_zec)}</dd></div>
+      <div><dt>Current balance</dt><dd>${d.balance_zec} ZEC${usd(d.balance_zec)}</dd></div>
+    </dl>
+`;
+}
+
 function donateBox() {
   if (!ZCASH) return `<p class="fine">The donation address is being set up. Write to <a href="mailto:${EMAIL}">${EMAIL}</a> in the meantime.</p>`;
   const qr = existsSync(join(ROOT, "assets", "donate-qr.svg"));
   return `<div class="donate-box${qr ? " has-qr" : ""}" data-zcash="${esc(ZCASH)}">
 ${qr ? `    <figure class="donate-qr"><img src="../assets/donate-qr.svg?v=${fileHash("assets/donate-qr.svg")}" width="220" height="220" alt="QR code of the Zcash donation address"><figcaption>Scan with your wallet's own camera</figcaption></figure>
 ` : ""}    <div class="donate-main">
-    <span class="donate-label">Zcash, shielded address</span>
+${donateTotal()}    <span class="donate-label">Zcash, shielded address</span>
     <code class="donate-addr" id="zcash-address">${esc(ZCASH)}</code>
     <div class="donate-actions">
       <button type="button" class="btn primary" id="copy-zcash" hidden>Copy address</button>

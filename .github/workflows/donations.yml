@@ -1,0 +1,81 @@
+name: Donation total
+
+# Reads the shielded donation address with its viewing key (secret ZCASH_UFVK)
+# and publishes only two numbers in data/donations.json: the current balance
+# and the total received. No transaction, amount per payment, memo or sender
+# is written anywhere. The viewing key cannot spend funds.
+on:
+  schedule:
+    - cron: "41 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: donations
+  cancel-in-progress: false
+
+env:
+  # zcash-devtool, pinned to a reviewed commit.
+  DEVTOOL_REV: 9311181c2f5f1822775872f483e40bb0161e56bb
+  # Block height a few days before the address was published (2026-11-26).
+  BIRTHDAY: "3615000"
+
+jobs:
+  total:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the viewing key
+        env:
+          UFVK: ${{ secrets.ZCASH_UFVK }}
+        run: |
+          [ -n "$UFVK" ] || { echo "::error::Secret ZCASH_UFVK is missing."; exit 1; }
+          case "$UFVK" in
+            uview1*) echo "Viewing key looks right (uview1..., ${#UFVK} characters)." ;;
+            *) echo "::error::ZCASH_UFVK must be a unified full viewing key starting with uview1. Never a seed phrase or spending key."; exit 1 ;;
+          esac
+      - name: Cache the tool build
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin/zcash-devtool
+          key: zcash-devtool-${{ env.DEVTOOL_REV }}
+      - name: Build zcash-devtool
+        run: |
+          [ -x ~/.cargo/bin/zcash-devtool ] && exit 0
+          sudo apt-get update -qq && sudo apt-get install -y -qq protobuf-compiler
+          cargo install --locked --git https://github.com/zcash/zcash-devtool --rev "$DEVTOOL_REV" zcash-devtool
+      - name: Scan and total
+        env:
+          UFVK: ${{ secrets.ZCASH_UFVK }}
+        run: |
+          W="$RUNNER_TEMP/w"
+          zcash-devtool wallet -w "$W" init-fvk --name donations --fvk "$UFVK" --birthday "$BIRTHDAY" -s zecrocks > /dev/null
+          zcash-devtool wallet -w "$W" sync -s zecrocks > /dev/null 2>&1
+          BAL=$(zcash-devtool wallet -w "$W" balance --json)
+          RECV=$(sqlite3 "$W/data.sqlite" "SELECT COALESCE(SUM(value),0) FROM v_tx_outputs WHERE to_account_uuid IS NOT NULL AND is_change = 0 AND from_account_uuid IS NULL;")
+          node -e '
+            const b = JSON.parse(process.argv[1]), recv = Number(process.argv[2]);
+            const zec = z => Math.round(z / 1e4) / 1e4;
+            const out = { balance_zec: zec(b.total), received_zec: zec(recv) };
+            require("fs").writeFileSync("data/donations.json", JSON.stringify(out, null, 1) + "\n");
+            console.log(`Balance ${out.balance_zec} ZEC, received ${out.received_zec} ZEC.`);
+          ' "$BAL" "$RECV"
+          rm -r "${W:?}"
+      - name: Zcash price in dollars
+        run: |
+          P=$(curl -fsS "https://api.coingecko.com/api/v3/simple/price?ids=zcash&vs_currencies=usd" | node -pe 'JSON.parse(require("fs").readFileSync(0)).zcash.usd' || echo "")
+          node -e 'const f="data/donations.json",d=JSON.parse(require("fs").readFileSync(f));const p=Number(process.argv[1]);if(p>0)d.zec_usd=Math.round(p);require("fs").writeFileSync(f,JSON.stringify(d,null,1)+"\n")' "$P"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Rebuild and commit if the total changed
+        run: |
+          git diff --quiet -- data/donations.json && git ls-files --error-unmatch data/donations.json >/dev/null 2>&1 && exit 0
+          node scripts/validate.mjs && node scripts/build-pages.mjs
+          git config user.name "securitycerts"
+          git config user.email "securitycerts@users.noreply.github.com"
+          git add -A
+          git commit -m "Update donation total"
+          git pull --rebase -X ours && git push
