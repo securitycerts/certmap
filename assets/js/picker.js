@@ -3,7 +3,7 @@
 // no-script); the picker only replaces how it looks and is used. A picker with
 // `search` gets a filter box, used for long lists such as currencies.
 
-import { el } from "./dom.js?v=b442c037";
+import { el } from "./dom.js?v=415d871a";
 
 let open = null; // the picker whose list is showing
 
@@ -87,6 +87,10 @@ export function enhanceSelect(select, { search = false, label = o => o.textConte
     else if (e.key === "Escape" || e.key === "Tab") { close(); if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); button.focus(); } }
   }
 
+  // Inside a <label>, a click would also "activate" the label's control, the
+  // hidden native select, which opens the browser's own list and undoes the
+  // choice. Cancel that default for every click in the picker.
+  wrap.addEventListener("click", e => { if (wrap.closest("label")) e.preventDefault(); });
   button.addEventListener("click", () => (open === self ? close() : show()));
   button.addEventListener("keydown", e => { if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key) && open !== self) { e.preventDefault(); show(); } });
   list.addEventListener("click", e => choose(e.target.closest(".picker-opt")));

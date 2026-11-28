@@ -4,7 +4,7 @@
 // keystroke, so once a vendor's image has loaded we keep it around and hand back
 // a cheap clone instead of building a fresh Image and re-running the load dance.
 
-export const VENDOR_IMAGE = {
+const VENDOR_IMAGE = {
   "comptia": "comptia.webp",
   "isc2": "isc2.webp",
   "isaca": "isaca.webp",

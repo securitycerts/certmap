@@ -3,8 +3,8 @@
 // used by shared roadmap links. Pure functions, so the build scripts import
 // this module too.
 
-import { LEVEL_ORDER, LEVEL_HOURS } from "./format.js?v=b442c037";
-import { fmtTotal } from "./currency.js?v=b442c037";
+import { LEVEL_ORDER, LEVEL_HOURS } from "./format.js?v=415d871a";
+import { fmtTotal } from "./currency.js?v=415d871a";
 
 export const ROLE_PATHS = [
   { id: "pentester", name: "Penetration tester", certs: ["ejpt", "pjpt", "oscp", "pnpt", "osep"] },

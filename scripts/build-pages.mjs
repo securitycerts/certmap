@@ -147,7 +147,7 @@ ${body}
   <p><a href="https://github.com/securitycerts/certmap">Source and dataset on GitHub</a> · <a href="../api/">API</a> · <a href="../donate/">Donate</a> · <a href="mailto:${EMAIL}">${EMAIL}</a></p>
 </footer>
 <script src="../assets/js/search.js?v=${fileHash("assets/js/search.js")}"></script>
-${script ? `<script src="../${script}?v=${fileHash(script)}"></script>\n` : ""}</body>
+${script ? `<script src="../${script}?v=${fileHash(script)}" data-modules="${fileHash("assets/js/picker.js")}"></script>\n` : ""}</body>
 </html>
 `;
   // Pages are written as if they sat one level down. The home page sits at the
@@ -979,9 +979,8 @@ function letterPage() {
     </fieldset>
     <label>Links to include (one per line, http or https)<textarea name="links" rows="2" maxlength="1500" spellcheck="false"></textarea></label>
     <div class="lt-field"><span class="lt-label">Certification logo (optional)</span>
-      <select name="logopick" aria-label="Certification logo"><option value="">No logo</option></select>
-      <div class="lt-file" id="lt-file-row" hidden><label class="btn" for="lt-logo">Choose image</label><input type="file" id="lt-logo" name="logo" accept="image/png,image/webp,image/jpeg"><span class="lt-file-name" id="lt-file-name">No image</span></div>
-      <p class="lt-hint">Use a PNG or WebP with a transparent background so the logo sits cleanly on the letter.</p>
+      <div class="lt-file" id="lt-file-row"><label class="btn" for="lt-logo">Choose image</label><input type="file" id="lt-logo" name="logo" accept="image/png,image/webp,image/jpeg"><span class="lt-file-name" id="lt-file-name">No image</span></div>
+      <p class="lt-hint">Upload your own image. Use a PNG or WebP with a transparent background. You are responsible for having the right to use any logo you add.</p>
     </div>
     <img id="lt-logo-preview" class="lt-logo-preview" alt="" hidden>
     <p class="lt-err" id="lt-logo-err" role="alert"></p>
