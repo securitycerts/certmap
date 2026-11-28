@@ -23,7 +23,7 @@
 <meta name="theme-color" content="#0b0d12">
 <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
 <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
-<link rel="stylesheet" href="../assets/css/static.css?v=e533e1a9">
+<link rel="stylesheet" href="../assets/css/static.css?v=84943d86">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Certification funding request letter","url":"https://certmap.dev/letter/","isPartOf":{"@type":"WebSite","name":"cert/map","url":"https://certmap.dev/"}}</script>
 </head>
 <body>
@@ -45,6 +45,12 @@
     <label>Language<select name="lang">
       <option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option>
     </select></label>
+    <label>Typeface<select name="font">
+      <option value="serif">Serif (Georgia, Times)</option><option value="book">Book (Palatino, Garamond)</option><option value="sans">Sans serif (Helvetica, Arial)</option>
+    </select></label>
+    <label>Paper size<select name="paper">
+      <option value="a4">A4 (210 × 297 mm)</option><option value="letter">US Letter (8.5 × 11 in)</option><option value="legal">US Legal (8.5 × 14 in)</option>
+    </select></label>
     <fieldset><legend>From</legend>
       <label>Your name<input name="name" maxlength="120"></label>
       <label>Your role<input name="role" maxlength="120"></label>
@@ -56,7 +62,10 @@
       <label>Organisation<input name="org" maxlength="120"></label>
     </fieldset>
     <label>Links to include (one per line, http or https)<textarea name="links" rows="3" maxlength="1500" spellcheck="false"></textarea></label>
-    <label>Certification logo (optional, PNG, JPEG or WebP)<input type="file" name="logo" accept="image/png,image/jpeg,image/webp"></label>
+    <div class="lt-field"><span class="lt-label">Certification logo (optional)</span>
+      <div class="lt-file"><label class="btn" for="lt-logo">Choose image</label><input type="file" id="lt-logo" name="logo" accept="image/png,image/webp,image/jpeg"><span class="lt-file-name" id="lt-file-name">No image</span></div>
+      <p class="lt-hint">Use a PNG or WebP with a transparent background so the logo sits cleanly on the letter.</p>
+    </div>
     <img id="lt-logo-preview" class="lt-logo-preview" alt="" hidden>
     <p class="lt-err" id="lt-logo-err" role="alert"></p>
     <div class="lt-actions"><button type="button" class="btn primary" id="lt-print">Download PDF</button><button type="button" class="btn" id="lt-logo-clear">Remove logo</button></div>
@@ -70,6 +79,6 @@
   <p><a href="https://github.com/securitycerts/certmap">Source and dataset on GitHub</a> · <a href="../api/">API</a> · <a href="../donate/">Donate</a> · <a href="mailto:contact@certmap.dev">contact@certmap.dev</a></p>
 </footer>
 <script src="../assets/js/search.js?v=a8f6b1c0"></script>
-<script src="../assets/js/letter.js?v=a1ba58aa"></script>
+<script src="../assets/js/letter.js?v=d98bd9bf"></script>
 </body>
 </html>

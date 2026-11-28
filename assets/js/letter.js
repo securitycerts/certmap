@@ -256,6 +256,9 @@
     const L = T[lang];
     const c = certs.get(form.cert.value);
     out.replaceChildren();
+    const font = ["serif", "book", "sans"].includes(form.font.value) ? form.font.value : "serif";
+    const paper = ["a4", "letter", "legal"].includes(form.paper.value) ? form.paper.value : "a4";
+    out.className = `lt-letter font-${font} paper-${paper}`;
     if (!c) return;
     const add = (tag, text, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; out.append(e); return e; };
 
@@ -312,6 +315,7 @@
       else { blobUrl = URL.createObjectURL(f); img.src = blobUrl; img.hidden = false; }
       if (err.textContent) form.logo.value = "";
     }
+    const fn = $("lt-file-name"); if (fn) fn.textContent = blobUrl && f ? f.name.slice(0, 60) : "No image";
     img.onload = letter;
     letter();
   });
@@ -331,6 +335,15 @@
     if (ID.test(want) && certs.has(want)) sel.value = want;
     const lang = (new URLSearchParams(location.search).get("lang") || navigator.language || "en").slice(0, 2).toLowerCase();
     if (T[lang]) form.lang.value = lang;
+    // US and Canada use Letter, everyone else A4.
+    if (/-(US|CA)$/i.test(navigator.language || "")) form.paper.value = "letter";
     letter();
+    // Same drop-down as the app, with search.
+    import(new URL("assets/js/picker.js", base).href).then(({ enhanceSelect }) => {
+      enhanceSelect(form.cert, { search: true, placeholder: "Search certification" });
+      enhanceSelect(form.lang, { search: true, placeholder: "Search language" });
+      enhanceSelect(form.font);
+      enhanceSelect(form.paper);
+    }).catch(() => {});
   }).catch(() => { out.textContent = "The certification list could not be loaded."; });
 })();

@@ -368,3 +368,69 @@ ol.terms li { margin-bottom: 7px; max-width: 78ch; }
   main, .lt-wrap { display: block; margin: 0; padding: 0; max-width: none; }
   .lt-letter { box-shadow: none; padding: 0; border-radius: 0; min-height: 0; font-size: 12pt; }
 }
+
+/* ---------- PICKER (same component as the app) ---------- */
+.picker { position: relative; display: inline-block; }
+.picker.preset-select { display: block; width: 100%; padding: 0; border: 0; background: none; }
+.picker-native { position: absolute !important; inset: 0; width: 1px !important; height: 1px !important; opacity: 0; pointer-events: none; }
+.picker-btn {
+  display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px 0 12px; width: 100%;
+  font: 500 12px var(--sans); color: var(--text); text-align: left; cursor: pointer;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+  transition: border-color .15s, background-color .15s;
+}
+.picker-btn:hover { border-color: var(--border-strong); background: color-mix(in srgb, var(--panel) 80%, var(--text) 4%); }
+.picker-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.picker.open .picker-btn { border-color: var(--accent); }
+.picker-text { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.picker-chev { width: 7px; height: 7px; margin: -3px 2px 0 4px; border-right: 1.6px solid var(--muted); border-bottom: 1.6px solid var(--muted); transform: rotate(45deg); transition: transform .15s; flex: none; }
+.picker.open .picker-chev { transform: translateY(3px) rotate(-135deg); }
+.preset-select .picker-btn { height: 32px; border-radius: 8px; }
+.picker-pop {
+  position: absolute; z-index: 60; top: calc(100% + 6px); right: 0; min-width: 100%; width: max-content; max-width: min(320px, 92vw);
+  padding: 6px; background: var(--panel); border: 1px solid var(--border-strong); border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
+}
+.preset-select .picker-pop { left: 0; right: auto; width: 100%; }
+.picker-search {
+  width: 100%; margin-bottom: 6px; padding: 7px 10px; font: 13px var(--sans); color: var(--text);
+  background: var(--panel); border: 1px solid var(--border); border-radius: 8px; outline: 0;
+}
+.picker-search:focus { border-color: var(--accent); }
+.picker-list { list-style: none; margin: 0; padding: 0; max-height: 280px; overflow-y: auto; outline: 0; }
+.picker-opt { padding: 7px 10px; font-size: 12.5px; color: var(--text-dim); border-radius: 8px; cursor: pointer; white-space: nowrap; }
+.picker-opt.active { background: var(--accent-soft); color: var(--text); }
+.picker-opt[aria-selected="true"] { color: var(--accent); font-weight: 600; }
+.picker-opt[aria-selected="true"]::after { content: "✓"; float: right; margin-left: 14px; }
+.picker-opt[aria-disabled="true"] { opacity: .5; cursor: default; }
+.picker-opt[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .picker-btn, .picker-chev { transition: none; } }
+.lt-form .picker { display: block; width: 100%; }
+.lt-form .picker-btn { height: 38px; font-size: 14px; font-weight: 400; background: var(--bg); }
+.lt-form .picker-pop { left: 0; right: auto; width: 100%; max-width: none; }
+.lt-form .picker-list { max-height: 320px; }
+.lt-file { position: relative; display: flex; align-items: center; gap: 10px; }
+.lt-file input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.lt-file-name { font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lt-hint { margin: 0; font-size: 12px; color: var(--muted); max-width: none; }
+.lt-logo-preview { padding: 8px; border-radius: 8px; background: repeating-conic-gradient(#2a2f3a 0 25%, #1c2029 0 50%) 0 0 / 12px 12px; }
+.lt-field { display: flex; flex-direction: column; gap: 6px; }
+.lt-label { font-size: 13px; color: var(--text-dim); }
+.lt-letter, .lt-letter p, .lt-letter li { hyphens: manual !important; -webkit-hyphens: manual !important; }
+.lt-letter.font-serif { font-family: Georgia, "Times New Roman", Times, serif; }
+.lt-letter.font-book { font-family: "Palatino Linotype", Palatino, "Book Antiqua", Garamond, "EB Garamond", serif; }
+.lt-letter.font-sans { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.lt-letter.paper-a4 { aspect-ratio: 210 / 297; }
+.lt-letter.paper-letter { aspect-ratio: 8.5 / 11; }
+.lt-letter.paper-legal { aspect-ratio: 8.5 / 14; }
+@page a4 { size: A4; margin: 22mm 20mm; }
+@page letter { size: letter; margin: 0.9in 0.85in; }
+@page legal { size: legal; margin: 0.9in 0.85in; }
+@media print {
+  .lt-letter { aspect-ratio: auto !important; }
+  .lt-letter.paper-a4 { page: a4; }
+  .lt-letter.paper-letter { page: letter; }
+  .lt-letter.paper-legal { page: legal; }
+}
+.lt-intro .lead { max-width: none; }
+.hero.lt-intro .lead { max-width: none; }

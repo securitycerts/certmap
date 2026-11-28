@@ -967,6 +967,12 @@ function letterPage() {
     <label>Language<select name="lang">
       <option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option>
     </select></label>
+    <label>Typeface<select name="font">
+      <option value="serif">Serif (Georgia, Times)</option><option value="book">Book (Palatino, Garamond)</option><option value="sans">Sans serif (Helvetica, Arial)</option>
+    </select></label>
+    <label>Paper size<select name="paper">
+      <option value="a4">A4 (210 × 297 mm)</option><option value="letter">US Letter (8.5 × 11 in)</option><option value="legal">US Legal (8.5 × 14 in)</option>
+    </select></label>
     <fieldset><legend>From</legend>
       <label>Your name<input name="name" maxlength="120"></label>
       <label>Your role<input name="role" maxlength="120"></label>
@@ -978,7 +984,10 @@ function letterPage() {
       <label>Organisation<input name="org" maxlength="120"></label>
     </fieldset>
     <label>Links to include (one per line, http or https)<textarea name="links" rows="3" maxlength="1500" spellcheck="false"></textarea></label>
-    <label>Certification logo (optional, PNG, JPEG or WebP)<input type="file" name="logo" accept="image/png,image/jpeg,image/webp"></label>
+    <div class="lt-field"><span class="lt-label">Certification logo (optional)</span>
+      <div class="lt-file"><label class="btn" for="lt-logo">Choose image</label><input type="file" id="lt-logo" name="logo" accept="image/png,image/webp,image/jpeg"><span class="lt-file-name" id="lt-file-name">No image</span></div>
+      <p class="lt-hint">Use a PNG or WebP with a transparent background so the logo sits cleanly on the letter.</p>
+    </div>
     <img id="lt-logo-preview" class="lt-logo-preview" alt="" hidden>
     <p class="lt-err" id="lt-logo-err" role="alert"></p>
     <div class="lt-actions"><button type="button" class="btn primary" id="lt-print">Download PDF</button><button type="button" class="btn" id="lt-logo-clear">Remove logo</button></div>
@@ -1129,6 +1138,7 @@ ${[...vendors].sort((a, b) => a.localeCompare(b)).join(", ")}.
 
 - [Home](${SITE}): what the roadmap is, with answers on cost, beginner options and exam formats
 - [Interactive roadmap](${SITE}map/): the matrix of every certification by domain and level
+- [Funding request letter](${SITE}letter/): build a formal letter asking an employer or sponsor to pay for any certification, in English, Spanish, Portuguese, French or German, with the exam facts and price, saved as PDF in A4, US Letter or US Legal. It runs in the browser and sends nothing. Link to one certification with ${SITE}letter/#{id}, for example ${SITE}letter/#cissp
 - [Donate](${SITE}donate/): support the project with a private donation to a shielded Zcash address
 - [API](${SITE}api/): static JSON under \`${SITE}api/v1/\`, entry point ${SITE}api/v1/index.json, one file per certification at \`${SITE}api/v1/certs/<id>.json\` including its study plan, described in ${SITE}api/openapi.json
 - [Exchange rates (JSON)](${SITE}data/rates.json): the rates used to convert prices, from the European Central Bank via Frankfurter, with the card rate (official rate plus card tax) where card payments abroad are taxed
@@ -1471,6 +1481,7 @@ ${[
     url(SITE + "certs/", latest, "0.9"),
     url(SITE + "map/", latest, "0.9"),
     url(SITE + "donate/", latest, "0.6"),
+    url(SITE + "letter/", latest, "0.6"),
     url(SITE + "api/", latest, "0.7"),
     ...LISTS.map(l => url(SITE + `certs/${listFile(l)}`, latest, "0.8")),
     ...ROLE_PATHS.map(p => url(SITE + `certs/${pathFile(p)}`, latest, "0.8")),

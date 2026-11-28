@@ -12,6 +12,7 @@ cert/map is a community-maintained reference for the cybersecurity certification
 
 - [Home](https://certmap.dev/): what the roadmap is, with answers on cost, beginner options and exam formats
 - [Interactive roadmap](https://certmap.dev/map/): the matrix of every certification by domain and level
+- [Funding request letter](https://certmap.dev/letter/): build a formal letter asking an employer or sponsor to pay for any certification, in English, Spanish, Portuguese, French or German, with the exam facts and price, saved as PDF in A4, US Letter or US Legal. It runs in the browser and sends nothing. Link to one certification with https://certmap.dev/letter/#{id}, for example https://certmap.dev/letter/#cissp
 - [Donate](https://certmap.dev/donate/): support the project with a private donation to a shielded Zcash address
 - [API](https://certmap.dev/api/): static JSON under `https://certmap.dev/api/v1/`, entry point https://certmap.dev/api/v1/index.json, one file per certification at `https://certmap.dev/api/v1/certs/<id>.json` including its study plan, described in https://certmap.dev/api/openapi.json
 - [Exchange rates (JSON)](https://certmap.dev/data/rates.json): the rates used to convert prices, from the European Central Bank via Frankfurter, with the card rate (official rate plus card tax) where card payments abroad are taxed
