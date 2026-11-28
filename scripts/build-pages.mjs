@@ -963,35 +963,24 @@ function letterPage() {
 </section>
 <section class="lt-wrap">
   <form id="lt-form" class="lt-form" autocomplete="off">
-    <label>Certification<select name="cert" required><option>Loading…</option></select></label>
+    <div class="lt-row lt-row-wide"><label>Certification<select name="cert" required><option>Loading…</option></select></label>
     <label>Language<select name="lang">
       <option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option>
-    </select></label>
-    <label>Typeface<select name="font">
-      <option value="serif">Serif (Georgia, Times)</option><option value="book">Book (Palatino, Garamond)</option><option value="sans">Sans serif (Helvetica, Arial)</option>
-    </select></label>
-    <label>Text size<select name="size">
-      <option value="10">10 pt</option><option value="11">11 pt</option><option value="12" selected>12 pt</option><option value="13">13 pt</option><option value="14">14 pt</option>
-    </select></label>
-    <label>Alignment<select name="align">
-      <option value="left">Left aligned</option><option value="justify">Justified</option>
-    </select></label>
-    <label>Paper size<select name="paper">
-      <option value="a4">A4 (210 × 297 mm)</option><option value="letter">US Letter (8.5 × 11 in)</option><option value="legal">US Legal (8.5 × 14 in)</option>
-    </select></label>
+    </select></label></div>
     <fieldset><legend>From</legend>
-      <label>Your name<input name="name" maxlength="120"></label>
-      <label>Your role<input name="role" maxlength="120"></label>
+      <div class="lt-row"><label>Your name<input name="name" maxlength="120"></label>
+      <label>Your role<input name="role" maxlength="120"></label></div>
       <label>City<input name="place" maxlength="80"></label>
     </fieldset>
     <fieldset><legend>To</legend>
-      <label>Recipient name<input name="rname" maxlength="120"></label>
-      <label>Recipient role<input name="rrole" maxlength="120"></label>
+      <div class="lt-row"><label>Recipient name<input name="rname" maxlength="120"></label>
+      <label>Recipient role<input name="rrole" maxlength="120"></label></div>
       <label>Organisation<input name="org" maxlength="120"></label>
     </fieldset>
-    <label>Links to include (one per line, http or https)<textarea name="links" rows="3" maxlength="1500" spellcheck="false"></textarea></label>
+    <label>Links to include (one per line, http or https)<textarea name="links" rows="2" maxlength="1500" spellcheck="false"></textarea></label>
     <div class="lt-field"><span class="lt-label">Certification logo (optional)</span>
-      <div class="lt-file"><label class="btn" for="lt-logo">Choose image</label><input type="file" id="lt-logo" name="logo" accept="image/png,image/webp,image/jpeg"><span class="lt-file-name" id="lt-file-name">No image</span></div>
+      <select name="logopick" aria-label="Certification logo"><option value="">No logo</option></select>
+      <div class="lt-file" id="lt-file-row" hidden><label class="btn" for="lt-logo">Choose image</label><input type="file" id="lt-logo" name="logo" accept="image/png,image/webp,image/jpeg"><span class="lt-file-name" id="lt-file-name">No image</span></div>
       <p class="lt-hint">Use a PNG or WebP with a transparent background so the logo sits cleanly on the letter.</p>
     </div>
     <img id="lt-logo-preview" class="lt-logo-preview" alt="" hidden>
@@ -999,7 +988,23 @@ function letterPage() {
     <div class="lt-actions"><button type="button" class="btn primary" id="lt-print">Download PDF</button><button type="button" class="btn" id="lt-logo-clear">Remove logo</button></div>
     <p class="fine">Download PDF opens your browser's print window. Choose Save as PDF as the destination.</p>
   </form>
-  <article id="lt-letter" class="lt-letter" aria-live="polite"></article>
+  <div class="lt-side">
+  <div class="lt-toolbar">
+    <label>Typeface<select form="lt-form" name="font">
+      <option value="serif">Serif (Georgia, Times)</option><option value="book">Book (Palatino, Garamond)</option><option value="sans">Sans serif (Helvetica, Arial)</option>
+    </select></label>
+    <label>Text size<select form="lt-form" name="size">
+      <option value="10">10 pt</option><option value="11">11 pt</option><option value="12" selected>12 pt</option><option value="13">13 pt</option><option value="14">14 pt</option>
+    </select></label>
+    <label>Alignment<select form="lt-form" name="align">
+      <option value="left">Left aligned</option><option value="justify">Justified</option>
+    </select></label>
+    <label>Paper size<select form="lt-form" name="paper">
+      <option value="a4">A4 (210 × 297 mm)</option><option value="letter">US Letter (8.5 × 11 in)</option><option value="legal">US Legal (8.5 × 14 in)</option>
+    </select></label>
+  </div>
+  <div class="lt-stage" id="lt-stage"><article id="lt-letter" class="lt-letter" aria-live="polite"></article></div>
+  </div>
 </section>`;
   const ld = { "@context": "https://schema.org", "@type": "WebPage", name: "Certification funding request letter", url: SITE + "letter/", isPartOf: { "@type": "WebSite", name: "cert/map", url: SITE } };
   return page({

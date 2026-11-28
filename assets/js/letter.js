@@ -265,7 +265,7 @@
     const add = (tag, text, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; out.append(e); return e; };
 
     const logo = $("lt-logo-preview");
-    if (logo && logo.src && !logo.hidden) { const img = document.createElement("img"); img.src = logo.src; img.alt = ""; img.className = "lt-logo"; out.append(img); }
+    if (logo && logo.getAttribute("src") && !logo.hidden) { const img = document.createElement("img"); img.src = logo.src; img.alt = ""; img.className = "lt-logo"; out.append(img); }
 
     const place = clean(form.place.value, 80);
     const date = new Intl.DateTimeFormat(L.locale, { dateStyle: "long" }).format(new Date());
@@ -300,8 +300,23 @@
     const name = clean(form.name.value, 120), role = clean(form.role.value, 120);
     if (name || role) { const p = document.createElement("p"); p.className = "lt-signer"; [name, role].filter(Boolean).forEach((t, i) => { if (i) p.append(document.createElement("br")); p.append(t); }); out.append(p); }
 
+    requestAnimationFrame(fit);
     document.title = `${c.acronym} ${lang === "en" ? "funding request" : lang === "es" ? "solicitud de financiamiento" : lang === "pt" ? "solicitação de financiamento" : lang === "fr" ? "demande de financement" : "Finanzierungsantrag"}`;
   }
+
+  // The preview is laid out at the real page size (so line breaks match the
+  // PDF) and scaled down to fit the column.
+  const stage = $("lt-stage");
+  function fit() {
+    if (!stage) return;
+    out.style.transform = "none";
+    const k = Math.min(1, stage.clientWidth / out.offsetWidth);
+    out.style.transform = `scale(${k})`;
+    stage.style.height = Math.ceil(out.offsetHeight * k) + "px";
+  }
+  if (stage && "ResizeObserver" in window) new ResizeObserver(fit).observe(stage);
+  window.addEventListener("beforeprint", () => { out.style.transform = "none"; });
+  window.addEventListener("afterprint", fit);
 
   // Logo: a local image file only (PNG, JPEG or WebP, at most 2 MB). It is
   // shown from a blob URL in this tab and never leaves the browser.
@@ -321,10 +336,30 @@
     img.onload = letter;
     letter();
   });
-  $("lt-logo-clear")?.addEventListener("click", () => { form.logo.value = ""; form.logo.dispatchEvent(new Event("change")); });
+  $("lt-logo-clear")?.addEventListener("click", () => { form.logopick.value = ""; form.logopick.dispatchEvent(new Event("change", { bubbles: true })); });
+
+  // Logo list: the vendor logos the site already ships (images/), plus an
+  // upload option. A listed logo is a same-origin file name from logo.js.
+  const LOGO_FILE = /^[a-z0-9_]+\.(webp|svg|png)$/;
+  let logoFiles = {};
+  function pickLogo() {
+    const v = form.logopick.value, img = $("lt-logo-preview"), row = $("lt-file-row");
+    row.hidden = v !== "upload";
+    if (v === "upload") { if (!blobUrl) { img.hidden = true; img.removeAttribute("src"); } else { img.src = blobUrl; img.hidden = false; } }
+    else if (LOGO_FILE.test(v) && Object.values(logoFiles).includes(v)) { img.onload = letter; img.src = new URL("images/" + v, base).href; img.hidden = false; }
+    else { img.hidden = true; img.removeAttribute("src"); }
+    letter();
+  }
+  form.logopick.addEventListener("change", pickLogo);
 
   form.addEventListener("input", letter);
-  form.addEventListener("change", e => { if (e.target.name === "cert" && ID.test(e.target.value)) history.replaceState(null, "", "#" + e.target.value); letter(); });
+  form.addEventListener("change", e => {
+    if (e.target.name === "cert" && ID.test(e.target.value)) {
+      history.replaceState(null, "", "#" + e.target.value);
+      if (form.logopick.value !== "upload") { form.logopick.value = logoFiles[(certs.get(e.target.value)?.vendor || "").toLowerCase()] || ""; pickLogo(); return; }
+    }
+    if (e.target.name !== "logopick") letter();
+  });
   form.addEventListener("submit", e => e.preventDefault());
   $("lt-print").addEventListener("click", () => { letter(); window.print(); });
 
@@ -341,6 +376,19 @@
     if (/-(US|CA)$/i.test(navigator.language || "")) form.paper.value = "letter";
     letter();
     // Same drop-down as the app, with search.
+    import(new URL("assets/js/logo.js", base).href).then(({ VENDOR_IMAGE }) => {
+      logoFiles = VENDOR_IMAGE || {};
+      const names = Object.keys(logoFiles).sort((a, b) => a.localeCompare(b));
+      const title = n => n.replace(/\b[a-z]/g, ch => ch.toUpperCase()).replace(/^(Aws|Isc2|Isaca|Iapp|Ine|Lpi|Isa|Csa|Cncf|Mcsi|Giac|Sans|Crest|Arcx|Tcm)\b/, w => w.toUpperCase());
+      form.logopick.replaceChildren(
+        new Option("No logo", ""),
+        ...names.filter(n => LOGO_FILE.test(logoFiles[n])).map(n => new Option(title(n), logoFiles[n])),
+        new Option("Upload my own image…", "upload"),
+      );
+      const own = logoFiles[(certs.get(form.cert.value)?.vendor || "").toLowerCase()];
+      if (own) form.logopick.value = own;
+      pickLogo();
+    }).catch(() => {});
     import(new URL("assets/js/picker.js", base).href).then(({ enhanceSelect }) => {
       enhanceSelect(form.cert, { search: true, placeholder: "Search certification" });
       enhanceSelect(form.lang, { search: true, placeholder: "Search language" });
@@ -348,6 +396,7 @@
       enhanceSelect(form.paper);
       enhanceSelect(form.size);
       enhanceSelect(form.align);
+      enhanceSelect(form.logopick, { search: true, placeholder: "Search logo" });
     }).catch(() => {});
   }).catch(() => { out.textContent = "The certification list could not be loaded."; });
 })();

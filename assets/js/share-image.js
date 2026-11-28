@@ -7,8 +7,8 @@
 // rows, solid arrows are prerequisites and dashed ones the suggested order.
 // The canvas is drawn at twice its size so it stays sharp on any screen.
 
-import { fmtLocalPrice } from "./format.js?v=3ab0852d";
-import { pathSummary } from "./paths.js?v=3ab0852d";
+import { fmtLocalPrice } from "./format.js?v=b442c037";
+import { pathSummary } from "./paths.js?v=b442c037";
 
 const LEVEL_COLOR = { beginner: "#4f7a63", intermediate: "#5b6e96", advanced: "#846a99", expert: "#9a6e6e" };
 const LEVEL_LABEL = { beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced", expert: "Expert" };
