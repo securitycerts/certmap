@@ -1,12 +1,12 @@
 import {
   LEVELS, LEVELS_DISPLAY, LEVEL_LABEL, LEVEL_ORDER, LEVEL_HOURS,
   fmtPrice, fmtLocalPrice, fmtAgo, isStale, slug,
-} from "./format.js?v=bf168f51";
-import { rateSource } from "./currency.js?v=bf168f51";
-import { el, svg } from "./dom.js?v=bf168f51";
-import { makeLogo } from "./logo.js?v=bf168f51";
-import { studyPlan } from "./data.js?v=bf168f51";
-import { orderByPrerequisite, pathSummary, pathTotals, NOTE_MAX } from "./paths.js?v=bf168f51";
+} from "./format.js?v=cf4b8044";
+import { rateSource } from "./currency.js?v=cf4b8044";
+import { el, svg } from "./dom.js?v=cf4b8044";
+import { makeLogo } from "./logo.js?v=cf4b8044";
+import { studyPlan } from "./data.js?v=cf4b8044";
+import { orderByPrerequisite, pathSummary, pathTotals, NOTE_MAX } from "./paths.js?v=cf4b8044";
 
 export { slug, fmtPrice };
 
@@ -131,7 +131,7 @@ export function renderFlow(root, selected, byId) {
 // by app.js into .rm-add-results as the user types.
 function addBox() {
   return el("div", { class: "rm-add" },
-    el("input", { id: "rm-add", type: "search", placeholder: "Add a certification: type an acronym, a name or a vendor", autocomplete: "off", spellcheck: "false", "aria-label": "Add a certification to this roadmap", "aria-controls": "rm-add-results" }),
+    el("input", { id: "rm-add", type: "search", maxlength: "80", placeholder: "Add a certification: type an acronym, a name or a vendor", autocomplete: "off", spellcheck: "false", "aria-label": "Add a certification to this roadmap", "aria-controls": "rm-add-results" }),
     el("div", { id: "rm-add-results", class: "rm-add-results", role: "listbox" }),
   );
 }

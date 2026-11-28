@@ -37,18 +37,18 @@
   <link rel="alternate" type="application/json" href="../data/certs.json" title="cert/map dataset (JSON)" />
   <link rel="alternate" type="text/csv" href="../data/certs.csv" title="cert/map dataset (CSV)" />
   <link rel="alternate" type="text/plain" href="../llms.txt" title="cert/map digest for language models" />
-  <link rel="stylesheet" href="../assets/css/styles.css?v=bf168f51" />
-  <link rel="modulepreload" href="../assets/js/app.js?v=bf168f51" />
-  <link rel="modulepreload" href="../assets/js/data.js?v=bf168f51" />
-  <link rel="modulepreload" href="../assets/js/render.js?v=bf168f51" />
-  <link rel="modulepreload" href="../assets/js/format.js?v=bf168f51" />
-  <link rel="modulepreload" href="../assets/js/dom.js?v=bf168f51" />
-  <link rel="modulepreload" href="../assets/js/logo.js?v=bf168f51" />
-  <link rel="modulepreload" href="../assets/js/tooltip.js?v=bf168f51" />
-  <link rel="modulepreload" href="../assets/js/contextmenu.js?v=bf168f51" />
-  <link rel="modulepreload" href="../assets/js/toast.js?v=bf168f51" />
-  <link rel="modulepreload" href="../assets/js/motion.js?v=bf168f51" />
-  <link rel="modulepreload" href="../assets/vendor/anime.esm.min.js?v=bf168f51" />
+  <link rel="stylesheet" href="../assets/css/styles.css?v=cf4b8044" />
+  <link rel="modulepreload" href="../assets/js/app.js?v=cf4b8044" />
+  <link rel="modulepreload" href="../assets/js/data.js?v=cf4b8044" />
+  <link rel="modulepreload" href="../assets/js/render.js?v=cf4b8044" />
+  <link rel="modulepreload" href="../assets/js/format.js?v=cf4b8044" />
+  <link rel="modulepreload" href="../assets/js/dom.js?v=cf4b8044" />
+  <link rel="modulepreload" href="../assets/js/logo.js?v=cf4b8044" />
+  <link rel="modulepreload" href="../assets/js/tooltip.js?v=cf4b8044" />
+  <link rel="modulepreload" href="../assets/js/contextmenu.js?v=cf4b8044" />
+  <link rel="modulepreload" href="../assets/js/toast.js?v=cf4b8044" />
+  <link rel="modulepreload" href="../assets/js/motion.js?v=cf4b8044" />
+  <link rel="modulepreload" href="../assets/vendor/anime.esm.min.js?v=cf4b8044" />
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to certifications</a>
@@ -77,7 +77,7 @@
 
     <div class="search-shell">
       <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="search" type="search" placeholder="Search by acronym, vendor, tag…" aria-label="Search certifications" autocomplete="off" spellcheck="false" />
+      <input id="search" type="search" maxlength="80" placeholder="Search by acronym, vendor, tag…" aria-label="Search certifications" autocomplete="off" spellcheck="false" />
       <kbd class="kbd">/</kbd>
     </div>
 
@@ -158,15 +158,15 @@
       </section>
       <section class="filter">
         <header class="filter-head"><h3>Vendor</h3><button type="button" class="filter-clear" data-clear="vendors">clear</button></header>
-        <input id="filter-vendor-search" class="filter-search" type="search" placeholder="Find vendor…" aria-label="Find vendor" autocomplete="off" spellcheck="false" />
+        <input id="filter-vendor-search" class="filter-search" type="search" maxlength="60" placeholder="Find vendor…" aria-label="Find vendor" autocomplete="off" spellcheck="false" />
         <div id="filter-vendor" class="checks scroll"></div>
       </section>
       <section class="filter">
         <header class="filter-head"><h3>Price (USD)</h3></header>
         <div class="range">
-          <input id="price-min" type="number" min="0" inputmode="numeric" placeholder="min" aria-label="Minimum price" />
+          <input id="price-min" type="number" min="0" max="100000" inputmode="numeric" placeholder="min" aria-label="Minimum price" />
           <span class="range-sep">–</span>
-          <input id="price-max" type="number" min="0" inputmode="numeric" placeholder="max" aria-label="Maximum price" />
+          <input id="price-max" type="number" min="0" max="100000" inputmode="numeric" placeholder="max" aria-label="Maximum price" />
         </div>
         <label class="check-inline"><input type="checkbox" id="free-only" /><span>Free / unknown only</span></label>
         <label class="check-inline"><input type="checkbox" id="dod-only" /><span>DoD 8140 only</span></label>
@@ -258,6 +258,6 @@
     <p class="noscript">The interactive roadmap needs JavaScript. The same data is available as plain pages: <a href="../certs/">browse all cybersecurity certifications with prices</a>.</p>
   </noscript>
 
-  <script type="module" src="../assets/js/app.js?v=bf168f51"></script>
+  <script type="module" src="../assets/js/app.js?v=cf4b8044"></script>
 </body>
 </html>
