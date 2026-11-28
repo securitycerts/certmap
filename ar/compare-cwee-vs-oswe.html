@@ -25,19 +25,20 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://certmap.dev/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0b0d12">
 <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
 <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
-<link rel="stylesheet" href="../assets/css/static.css?v=b856a9ce">
+<link rel="stylesheet" href="../assets/css/static.css?v=bf289c3e">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ar","mainEntity":[{"@type":"Question","name":"أيهما أقل سعرًا: ⁨CWEE⁩ أم ⁨OSWE⁩؟","acceptedAnswer":{"@type":"Answer","text":"الاختبار الأقل سعرًا هو ⁨CWEE⁩: ⁨‏350 US$⁩ مقابل ⁨‏1,749 US$⁩ لاختبار ⁨OSWE⁩، بفارق ⁨‏1,399 US$⁩."}},{"@type":"Question","name":"أيهما أعلى مستوى: ⁨CWEE⁩ أم ⁨OSWE⁩؟","acceptedAnswer":{"@type":"Answer","text":"يضع cert/map الشهادتين في مستوى خبير."}},{"@type":"Question","name":"هل تنتهي صلاحية ⁨CWEE⁩ و⁨OSWE⁩؟","acceptedAnswer":{"@type":"Answer","text":"لا تنتهي صلاحية أي من الشهادتين."}},{"@type":"Question","name":"هل اختبار ⁨CWEE⁩ أو اختبار ⁨OSWE⁩ عملي؟","acceptedAnswer":{"@type":"Answer","text":"⁨CWEE⁩: عملي في مختبر. ⁨OSWE⁩: كتابي أو اختيار من متعدد."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"cert/map","item":"https://certmap.dev/"},{"@type":"ListItem","position":2,"name":"الشهادات","item":"https://certmap.dev/certs/"},{"@type":"ListItem","position":3,"name":"CWEE vs OSWE","item":"https://certmap.dev/ar/compare-cwee-vs-oswe.html"}]}]</script>
 </head>
 <body>
 <header class="top">
   <a class="brand" href="../">cert<span>/</span>map</a>
   <nav><a href="../certs/">كل الشهادات</a><a href="../api/">API</a><a href="../donate/">تبرّع</a><a href="../map/">الخريطة التفاعلية</a></nav>
+  <button type="button" class="sx-open" id="sx-open" hidden aria-label="Search certifications"><span>Search</span><kbd>⌘K</kbd></button>
 </header>
 <main>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../">cert/map</a> / <a href="../certs/">الشهادات</a> / <a href="../certs/#comparisons">المقارنات</a></nav>
@@ -111,5 +112,6 @@
   <p>جزء من cert/map، خريطة مفتوحة المصدر لشهادات الأمن السيبراني. الأسعار المعروضة هي الأسعار المعلنة بالدولار الأمريكي وقد تتغير، لذا تحقق من الجهة المانحة قبل الدفع. <time datetime="2026-11-10">2026-11-10</time></p>
   <p><a href="https://github.com/securitycerts/certmap">Source and dataset on GitHub</a> · <a href="../api/">API</a> · <a href="../donate/">Donate</a> · <a href="mailto:contact@certmap.dev">contact@certmap.dev</a></p>
 </footer>
+<script src="../assets/js/search.js?v=a8f6b1c0"></script>
 </body>
 </html>

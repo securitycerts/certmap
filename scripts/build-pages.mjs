@@ -122,7 +122,7 @@ ${alternates.map(x => `<link rel="alternate" hreflang="${x.lang}" href="${x.href
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="${SITE}${image}">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src ${script ? "'self'" : "'none'"}; style-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0b0d12">
@@ -135,6 +135,7 @@ ${alternates.map(x => `<link rel="alternate" hreflang="${x.lang}" href="${x.href
 <header class="top">
   <a class="brand" href="../">cert<span>/</span>map</a>
   <nav><a href="../certs/">${T.nav[0]}</a><a href="../api/">API</a><a href="../donate/">${T.nav[1]}</a><a href="../map/">${T.nav[2]}</a></nav>
+  <button type="button" class="sx-open" id="sx-open" hidden aria-label="Search certifications"><span>Search</span><kbd>⌘K</kbd></button>
 </header>
 <main>
 ${body}
@@ -145,6 +146,7 @@ ${body}
     : `${esc(T.footer)}${modified ? ` <time datetime="${modified}">${modified}</time>` : ""}`}</p>
   <p><a href="https://github.com/securitycerts/certmap">Source and dataset on GitHub</a> · <a href="../api/">API</a> · <a href="../donate/">Donate</a> · <a href="mailto:${EMAIL}">${EMAIL}</a></p>
 </footer>
+<script src="../assets/js/search.js?v=${fileHash("assets/js/search.js")}"></script>
 ${script ? `<script src="../${script}?v=${fileHash(script)}"></script>\n` : ""}</body>
 </html>
 `;
@@ -1489,6 +1491,12 @@ writeFileSync(join(ROOT, "sponsors", "index.html"), sponsorsRedirect());
 mkdirSync(join(ROOT, "donate"), { recursive: true });
 writeFileSync(join(ROOT, "donate", "index.html"), donatePage());
 writeFileSync(join(ROOT, "llms-full.txt"), llmsFull());
+// Index for the site search (assets/js/search.js): only ids, names and existing pairs.
+writeFileSync(join(ROOT, "assets", "search-index.json"), JSON.stringify({
+  certs: certs.map(c => ({ id: c.id, a: c.acronym, n: c.name, v: c.vendor })),
+  pairs: PAIRS.map(p => [p.a, p.b]),
+  vendors: [...new Set(certs.map(c => c.vendor))].sort().map(v => ({ s: slug(v), n: v })),
+}) + "\n");
 writeFileSync(join(ROOT, "data", "certs.json"), "[\n" + certs.map(c => JSON.stringify(c)).join(",\n") + "\n]\n");
 refreshLlms();
 const version = stampAssets();

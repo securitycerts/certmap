@@ -25,19 +25,20 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://certmap.dev/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0b0d12">
 <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
 <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
-<link rel="stylesheet" href="../assets/css/static.css?v=b856a9ce">
+<link rel="stylesheet" href="../assets/css/static.css?v=bf289c3e">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"es","mainEntity":[{"@type":"Question","name":"¿Cuál es más barata, AZ-900 o AZ-104?","acceptedAnswer":{"@type":"Answer","text":"AZ-900 es el examen más barato: 99 US$ contra 165 US$ de AZ-104, una diferencia de 66 US$."}},{"@type":"Question","name":"¿Cuál es más avanzada, AZ-900 o AZ-104?","acceptedAnswer":{"@type":"Answer","text":"cert/map ubica AZ-900 en nivel principiante y AZ-104 en nivel intermedio."}},{"@type":"Question","name":"¿Vencen AZ-900 y AZ-104?","acceptedAnswer":{"@type":"Answer","text":"AZ-900: no vence. AZ-104: se renueva cada año."}},{"@type":"Question","name":"¿El examen de AZ-900 o el de AZ-104 es práctico?","acceptedAnswer":{"@type":"Answer","text":"AZ-900: escrito o de opción múltiple. AZ-104: escrito o de opción múltiple."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"cert/map","item":"https://certmap.dev/"},{"@type":"ListItem","position":2,"name":"Certificaciones","item":"https://certmap.dev/certs/"},{"@type":"ListItem","position":3,"name":"AZ-900 vs AZ-104","item":"https://certmap.dev/es/compare-az-900-vs-az-104.html"}]}]</script>
 </head>
 <body>
 <header class="top">
   <a class="brand" href="../">cert<span>/</span>map</a>
   <nav><a href="../certs/">Todas las certificaciones</a><a href="../api/">API</a><a href="../donate/">Donar</a><a href="../map/">Mapa interactivo</a></nav>
+  <button type="button" class="sx-open" id="sx-open" hidden aria-label="Search certifications"><span>Search</span><kbd>⌘K</kbd></button>
 </header>
 <main>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../">cert/map</a> / <a href="../certs/">Certificaciones</a> / <a href="../certs/#comparisons">Comparaciones</a></nav>
@@ -130,5 +131,6 @@
   <p>Parte de cert/map, un mapa de código abierto de certificaciones de ciberseguridad. Los precios son de lista, en dólares, y pueden cambiar: confirme con el emisor antes de pagar. <time datetime="2026-11-10">2026-11-10</time></p>
   <p><a href="https://github.com/securitycerts/certmap">Source and dataset on GitHub</a> · <a href="../api/">API</a> · <a href="../donate/">Donate</a> · <a href="mailto:contact@certmap.dev">contact@certmap.dev</a></p>
 </footer>
+<script src="../assets/js/search.js?v=a8f6b1c0"></script>
 </body>
 </html>

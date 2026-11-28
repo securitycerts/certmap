@@ -25,19 +25,20 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://certmap.dev/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0b0d12">
 <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
 <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
-<link rel="stylesheet" href="../assets/css/static.css?v=b856a9ce">
+<link rel="stylesheet" href="../assets/css/static.css?v=bf289c3e">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"fr","mainEntity":[{"@type":"Question","name":"Laquelle est la moins chère, CEH ou CPENT ?","acceptedAnswer":{"@type":"Answer","text":"L'examen le moins cher est CPENT : 999 $US contre 1 199 $US pour CEH, soit 200 $US d'écart."}},{"@type":"Question","name":"Laquelle est la plus avancée, CEH ou CPENT ?","acceptedAnswer":{"@type":"Answer","text":"cert/map classe CEH au niveau intermédiaire et CPENT au niveau avancé."}},{"@type":"Question","name":"Les certifications CEH et CPENT expirent-elles ?","acceptedAnswer":{"@type":"Answer","text":"Les deux se renouvellent tous les 3 ans."}},{"@type":"Question","name":"L'examen CEH ou l'examen CPENT est-il pratique ?","acceptedAnswer":{"@type":"Answer","text":"CEH : écrit ou à choix multiples. CPENT : pratique, en laboratoire."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"cert/map","item":"https://certmap.dev/"},{"@type":"ListItem","position":2,"name":"Certifications","item":"https://certmap.dev/certs/"},{"@type":"ListItem","position":3,"name":"CEH vs CPENT","item":"https://certmap.dev/fr/compare-ceh-vs-cpent.html"}]}]</script>
 </head>
 <body>
 <header class="top">
   <a class="brand" href="../">cert<span>/</span>map</a>
   <nav><a href="../certs/">Toutes les certifications</a><a href="../api/">API</a><a href="../donate/">Faire un don</a><a href="../map/">Carte interactive</a></nav>
+  <button type="button" class="sx-open" id="sx-open" hidden aria-label="Search certifications"><span>Search</span><kbd>⌘K</kbd></button>
 </header>
 <main>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../">cert/map</a> / <a href="../certs/">Certifications</a> / <a href="../certs/#comparisons">Comparaisons</a></nav>
@@ -147,5 +148,6 @@
   <p>Fait partie de cert/map, une carte open source des certifications en cybersécurité. Les prix sont des prix catalogue en dollars et peuvent changer : vérifiez auprès de l&#39;organisme avant de payer. <time datetime="2026-11-10">2026-11-10</time></p>
   <p><a href="https://github.com/securitycerts/certmap">Source and dataset on GitHub</a> · <a href="../api/">API</a> · <a href="../donate/">Donate</a> · <a href="mailto:contact@certmap.dev">contact@certmap.dev</a></p>
 </footer>
+<script src="../assets/js/search.js?v=a8f6b1c0"></script>
 </body>
 </html>
