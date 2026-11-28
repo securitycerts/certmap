@@ -4,6 +4,11 @@
     "home": "https://www.certsqill.com/?ref=certmap",
     "what": "practice exams",
     "pitch": "Practice questions mapped to the exam domains, full timed simulations and a readiness score for each domain. One payment of $39 per course, no subscription.",
-    "cta": "Try 20 questions free"
+    "cta": "Try 20 questions free",
+    "soon": {
+      "what": "practice exams (coming soon)",
+      "pitch": "Certsqill is preparing this course. Its page already covers the exam format, requirements and cost, and you can sign up to hear when the practice exams open.",
+      "cta": "Get notified at launch"
+    }
   }
 }

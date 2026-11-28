@@ -86,7 +86,7 @@ const VERSUS = groupComparisons(PAIR_ROWS, byId);
 const PARTNERS = existsSync(join(ROOT, "data", "partners.json")) ? JSON.parse(readFileSync(join(ROOT, "data", "partners.json"), "utf8")) : {};
 const OFFERS = new Map((existsSync(join(ROOT, "data", "partner_links.csv")) ? table("partner_links.csv") : [])
   .filter(r => byId.has(r.cert_id) && PARTNERS[r.partner] && /^https:\/\//.test(r.url))
-  .map(r => [r.cert_id, { ...PARTNERS[r.partner], id: r.partner, url: r.url }]));
+  .map(r => [r.cert_id, { ...PARTNERS[r.partner], ...(r.status === "soon" ? PARTNERS[r.partner].soon : {}), id: r.partner, url: r.url }]));
 function partnerCard(c) {
   const o = OFFERS.get(c.id);
   if (!o) return "";

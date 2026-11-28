@@ -152,7 +152,7 @@ export function groupPartners(rows, partners, byId) {
   for (const r of rows) {
     const p = partners?.[r.partner];
     if (!p || !byId.has(r.cert_id) || !/^https:\/\//.test(r.url || "")) continue;
-    out.set(r.cert_id, { ...p, id: r.partner, url: r.url });
+    out.set(r.cert_id, { ...p, ...(r.status === "soon" ? p.soon : {}), id: r.partner, url: r.url });
   }
   return out;
 }
