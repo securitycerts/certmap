@@ -3121,7 +3121,7 @@
    "issuer": null,
    "domain": "Incident Handling",
    "level": "advanced",
-   "price_usd": 2608,
+   "price_usd": 2610,
    "hands_on": true,
    "page": "https://certmap.dev/certs/btl2.html",
    "api": "https://certmap.dev/api/v1/certs/btl2.json"
@@ -3173,7 +3173,7 @@
    "issuer": null,
    "domain": "Software Security",
    "level": "beginner",
-   "price_usd": 130,
+   "price_usd": 131,
    "hands_on": false,
    "page": "https://certmap.dev/certs/secops-cap.html",
    "api": "https://certmap.dev/api/v1/certs/secops-cap.json"
@@ -4603,7 +4603,7 @@
    "issuer": null,
    "domain": "Security Operations",
    "level": "advanced",
-   "price_usd": 2608,
+   "price_usd": 2610,
    "hands_on": true,
    "page": "https://certmap.dev/certs/csom.html",
    "api": "https://certmap.dev/api/v1/certs/csom.json"
@@ -4824,7 +4824,7 @@
    "issuer": null,
    "domain": "Cloud/SysOps",
    "level": "advanced",
-   "price_usd": 1197,
+   "price_usd": 1199,
    "hands_on": true,
    "page": "https://certmap.dev/certs/arte.html",
    "api": "https://certmap.dev/api/v1/certs/arte.json"
@@ -4837,7 +4837,7 @@
    "issuer": null,
    "domain": "Cloud/SysOps",
    "level": "advanced",
-   "price_usd": 1197,
+   "price_usd": 1199,
    "hands_on": true,
    "page": "https://certmap.dev/certs/azrte.html",
    "api": "https://certmap.dev/api/v1/certs/azrte.json"
@@ -4850,7 +4850,7 @@
    "issuer": null,
    "domain": "Cloud/SysOps",
    "level": "advanced",
-   "price_usd": 1197,
+   "price_usd": 1199,
    "hands_on": true,
    "page": "https://certmap.dev/certs/grte.html",
    "api": "https://certmap.dev/api/v1/certs/grte.json"
@@ -4941,7 +4941,7 @@
    "issuer": null,
    "domain": "Communication & Network Security",
    "level": "beginner",
-   "price_usd": 130,
+   "price_usd": 131,
    "hands_on": false,
    "page": "https://certmap.dev/certs/cnsp.html",
    "api": "https://certmap.dev/api/v1/certs/cnsp.json"
@@ -4954,7 +4954,7 @@
    "issuer": null,
    "domain": "Cloud/SysOps",
    "level": "beginner",
-   "price_usd": 130,
+   "price_usd": 131,
    "hands_on": false,
    "page": "https://certmap.dev/certs/secops-ccsp-aws.html",
    "api": "https://certmap.dev/api/v1/certs/secops-ccsp-aws.json"
@@ -4967,7 +4967,7 @@
    "issuer": null,
    "domain": "Security Operations",
    "level": "beginner",
-   "price_usd": 130,
+   "price_usd": 131,
    "hands_on": false,
    "page": "https://certmap.dev/certs/cbtp.html",
    "api": "https://certmap.dev/api/v1/certs/cbtp.json"
@@ -4980,7 +4980,7 @@
    "issuer": null,
    "domain": "Security & Risk Management",
    "level": "beginner",
-   "price_usd": 130,
+   "price_usd": 131,
    "hands_on": false,
    "page": "https://certmap.dev/certs/csedp.html",
    "api": "https://certmap.dev/api/v1/certs/csedp.json"
