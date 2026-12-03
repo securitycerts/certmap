@@ -12,7 +12,7 @@
   "issuer": null,
   "domain": "Cloud/SysOps",
   "level": "beginner",
-  "price_usd": 131,
+  "price_usd": 130,
   "hands_on": false,
   "page": "https://certmap.dev/certs/secops-ccsp-aws.html",
   "api": "https://certmap.dev/api/v1/certs/secops-ccsp-aws.json",
@@ -27,8 +27,8 @@
   "price_original": {
    "amount": 100,
    "currency": "GBP",
-   "usd_rate": 1.305551,
-   "rate_date": "2026-12-01"
+   "usd_rate": 1.301914,
+   "rate_date": "2026-12-02"
   },
   "duration_min": 60,
   "exam_count": 1,
