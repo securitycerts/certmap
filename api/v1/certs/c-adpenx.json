@@ -12,7 +12,7 @@
   "issuer": null,
   "domain": "Penetration Testing",
   "level": "expert",
-  "price_usd": 521,
+  "price_usd": 519,
   "hands_on": true,
   "page": "https://certmap.dev/certs/c-adpenx.html",
   "api": "https://certmap.dev/api/v1/certs/c-adpenx.json",
@@ -27,8 +27,8 @@
   "price_original": {
    "amount": 400,
    "currency": "GBP",
-   "usd_rate": 1.301914,
-   "rate_date": "2026-12-02"
+   "usd_rate": 1.298196,
+   "rate_date": "2026-12-03"
   },
   "duration_min": 420,
   "exam_count": 1,
