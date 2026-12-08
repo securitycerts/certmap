@@ -3121,7 +3121,7 @@
    "issuer": null,
    "domain": "Incident Handling",
    "level": "advanced",
-   "price_usd": 2595,
+   "price_usd": 2597,
    "hands_on": true,
    "page": "https://certmap.dev/certs/btl2.html",
    "api": "https://certmap.dev/api/v1/certs/btl2.json"
@@ -4603,7 +4603,7 @@
    "issuer": null,
    "domain": "Security Operations",
    "level": "advanced",
-   "price_usd": 2595,
+   "price_usd": 2597,
    "hands_on": true,
    "page": "https://certmap.dev/certs/csom.html",
    "api": "https://certmap.dev/api/v1/certs/csom.json"
@@ -4824,7 +4824,7 @@
    "issuer": null,
    "domain": "Cloud/SysOps",
    "level": "advanced",
-   "price_usd": 1190,
+   "price_usd": 1192,
    "hands_on": true,
    "page": "https://certmap.dev/certs/arte.html",
    "api": "https://certmap.dev/api/v1/certs/arte.json"
@@ -4837,7 +4837,7 @@
    "issuer": null,
    "domain": "Cloud/SysOps",
    "level": "advanced",
-   "price_usd": 1190,
+   "price_usd": 1192,
    "hands_on": true,
    "page": "https://certmap.dev/certs/azrte.html",
    "api": "https://certmap.dev/api/v1/certs/azrte.json"
@@ -4850,7 +4850,7 @@
    "issuer": null,
    "domain": "Cloud/SysOps",
    "level": "advanced",
-   "price_usd": 1190,
+   "price_usd": 1192,
    "hands_on": true,
    "page": "https://certmap.dev/certs/grte.html",
    "api": "https://certmap.dev/api/v1/certs/grte.json"
@@ -4889,7 +4889,7 @@
    "issuer": null,
    "domain": "Penetration Testing",
    "level": "expert",
-   "price_usd": 519,
+   "price_usd": 520,
    "hands_on": true,
    "page": "https://certmap.dev/certs/capenx.html",
    "api": "https://certmap.dev/api/v1/certs/capenx.json"
@@ -4928,7 +4928,7 @@
    "issuer": null,
    "domain": "Incident Handling",
    "level": "expert",
-   "price_usd": 519,
+   "price_usd": 520,
    "hands_on": true,
    "page": "https://certmap.dev/certs/cbteamerx.html",
    "api": "https://certmap.dev/api/v1/certs/cbteamerx.json"
@@ -5045,7 +5045,7 @@
    "issuer": null,
    "domain": "Penetration Testing",
    "level": "expert",
-   "price_usd": 519,
+   "price_usd": 520,
    "hands_on": true,
    "page": "https://certmap.dev/certs/crteamerx.html",
    "api": "https://certmap.dev/api/v1/certs/crteamerx.json"
@@ -5058,7 +5058,7 @@
    "issuer": null,
    "domain": "Penetration Testing",
    "level": "expert",
-   "price_usd": 519,
+   "price_usd": 520,
    "hands_on": true,
    "page": "https://certmap.dev/certs/c-adpenx.html",
    "api": "https://certmap.dev/api/v1/certs/c-adpenx.json"
@@ -5123,7 +5123,7 @@
    "issuer": null,
    "domain": "Cloud/SysOps",
    "level": "expert",
-   "price_usd": 519,
+   "price_usd": 520,
    "hands_on": true,
    "page": "https://certmap.dev/certs/ccpenx-aws.html",
    "api": "https://certmap.dev/api/v1/certs/ccpenx-aws.json"
@@ -5136,7 +5136,7 @@
    "issuer": null,
    "domain": "Cloud/SysOps",
    "level": "expert",
-   "price_usd": 519,
+   "price_usd": 520,
    "hands_on": true,
    "page": "https://certmap.dev/certs/ccpenx-azure.html",
    "api": "https://certmap.dev/api/v1/certs/ccpenx-azure.json"
