@@ -12,7 +12,7 @@
   "issuer": null,
   "domain": "Penetration Testing",
   "level": "beginner",
-  "price_usd": 359,
+  "price_usd": 358,
   "hands_on": false,
   "page": "https://certmap.dev/certs/cpsa.html",
   "api": "https://certmap.dev/api/v1/certs/cpsa.json",
@@ -26,8 +26,8 @@
   "price_original": {
    "amount": 275,
    "currency": "GBP",
-   "usd_rate": 1.304717,
-   "rate_date": "2026-12-09"
+   "usd_rate": 1.30127,
+   "rate_date": "2026-12-10"
   },
   "duration_min": 120,
   "exam_count": 1,
