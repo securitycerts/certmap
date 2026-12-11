@@ -12,7 +12,7 @@
   "issuer": null,
   "domain": "Cyber Threat Intelligence",
   "level": "advanced",
-  "price_usd": 781,
+  "price_usd": 777,
   "hands_on": false,
   "page": "https://certmap.dev/certs/crtia.html",
   "api": "https://certmap.dev/api/v1/certs/crtia.json",
@@ -26,8 +26,8 @@
   "price_original": {
    "amount": 600,
    "currency": "GBP",
-   "usd_rate": 1.30127,
-   "rate_date": "2026-12-10"
+   "usd_rate": 1.295723,
+   "rate_date": "2026-12-11"
   },
   "duration_min": null,
   "exam_count": 1,

@@ -12,7 +12,7 @@
   "issuer": null,
   "domain": "Penetration Testing",
   "level": "intermediate",
-  "price_usd": 325,
+  "price_usd": 324,
   "hands_on": true,
   "page": "https://certmap.dev/certs/cnpen.html",
   "api": "https://certmap.dev/api/v1/certs/cnpen.json",
@@ -27,8 +27,8 @@
   "price_original": {
    "amount": 250,
    "currency": "GBP",
-   "usd_rate": 1.30127,
-   "rate_date": "2026-12-10"
+   "usd_rate": 1.295723,
+   "rate_date": "2026-12-11"
   },
   "duration_min": 240,
   "exam_count": 1,
