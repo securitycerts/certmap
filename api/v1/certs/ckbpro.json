@@ -12,7 +12,7 @@
   "issuer": null,
   "domain": "Penetration Testing",
   "level": "intermediate",
-  "price_usd": 321,
+  "price_usd": 319,
   "hands_on": true,
   "page": "https://certmap.dev/certs/ckbpro.html",
   "api": "https://certmap.dev/api/v1/certs/ckbpro.json",
@@ -28,8 +28,8 @@
   "price_original": {
    "amount": 250,
    "currency": "GBP",
-   "usd_rate": 1.282545,
-   "rate_date": "2026-12-15"
+   "usd_rate": 1.276031,
+   "rate_date": "2026-12-16"
   },
   "duration_min": 240,
   "exam_count": 1,

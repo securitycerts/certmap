@@ -12,7 +12,7 @@
   "issuer": null,
   "domain": "Security Operations",
   "level": "advanced",
-  "price_usd": 2564,
+  "price_usd": 2551,
   "hands_on": true,
   "page": "https://certmap.dev/certs/csom.html",
   "api": "https://certmap.dev/api/v1/certs/csom.json",
@@ -28,8 +28,8 @@
   "price_original": {
    "amount": 1999,
    "currency": "GBP",
-   "usd_rate": 1.282545,
-   "rate_date": "2026-12-15"
+   "usd_rate": 1.276031,
+   "rate_date": "2026-12-16"
   },
   "duration_min": null,
   "exam_count": 1,
