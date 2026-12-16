@@ -12,7 +12,7 @@
   "issuer": null,
   "domain": "Cloud/SysOps",
   "level": "advanced",
-  "price_usd": 1182,
+  "price_usd": 1180,
   "hands_on": true,
   "page": "https://certmap.dev/certs/arte.html",
   "api": "https://certmap.dev/api/v1/certs/arte.json",
@@ -28,8 +28,8 @@
   "price_original": {
    "amount": 1099,
    "currency": "EUR",
-   "usd_rate": 1.075396,
-   "rate_date": "2026-12-14"
+   "usd_rate": 1.073295,
+   "rate_date": "2026-12-15"
   },
   "duration_min": 720,
   "exam_count": 1,
