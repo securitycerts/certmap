@@ -7,7 +7,7 @@
   "GBP": 1.276031
  },
  "per_usd": {
-  "ARS": 2145,
+  "ARS": 2138.5,
   "AUD": 1.5623,
   "BRL": 5.7535,
   "CAD": 1.4444,
@@ -40,7 +40,7 @@
  },
  "ars": {
   "kind": "card rate",
-  "official": 1650,
+  "official": 1645,
   "tax_pct": 30,
   "tax": "tax on card payments abroad",
   "source": "DolarApi (official selling rate)",
