@@ -12,7 +12,7 @@
   "issuer": null,
   "domain": "Penetration Testing",
   "level": "advanced",
-  "price_usd": 509,
+  "price_usd": 510,
   "hands_on": false,
   "page": "https://certmap.dev/certs/crto.html",
   "api": "https://certmap.dev/api/v1/certs/crto.json",
@@ -26,8 +26,8 @@
   "price_original": {
    "amount": 399,
    "currency": "GBP",
-   "usd_rate": 1.276031,
-   "rate_date": "2026-12-16"
+   "usd_rate": 1.277433,
+   "rate_date": "2026-12-17"
   },
   "duration_min": 2880,
   "exam_count": 1,

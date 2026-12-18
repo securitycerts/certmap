@@ -12,7 +12,7 @@
   "issuer": null,
   "domain": "Security Operations",
   "level": "beginner",
-  "price_usd": 509,
+  "price_usd": 510,
   "hands_on": true,
   "page": "https://certmap.dev/certs/btl1.html",
   "api": "https://certmap.dev/api/v1/certs/btl1.json",
@@ -28,8 +28,8 @@
   "price_original": {
    "amount": 399,
    "currency": "GBP",
-   "usd_rate": 1.276031,
-   "rate_date": "2026-12-16"
+   "usd_rate": 1.277433,
+   "rate_date": "2026-12-17"
   },
   "duration_min": 1440,
   "exam_count": 1,
