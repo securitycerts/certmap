@@ -113,8 +113,8 @@ function validateExtras(ids) {
       if (!ids.has(id)) errors.push(`partner_links.csv: unknown cert "${id}"`);
       if (!partners[partner]) errors.push(`partner_links.csv [${id}]: unknown partner "${partner}"`);
       if (!/^https:\/\/[^\s]+[?&]ref=certmap(&|$)/.test(url)) errors.push(`partner_links.csv [${id}]: url must be https and carry ref=certmap`);
-      if (seenPl.has(id)) errors.push(`partner_links.csv: "${id}" listed twice`);
-      seenPl.add(id);
+      if (seenPl.has(`${id}|${partner}`)) errors.push(`partner_links.csv: "${id}" listed twice for ${partner}`);
+      seenPl.add(`${id}|${partner}`);
     }
   }
   return { errors, pairs, resources };

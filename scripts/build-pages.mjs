@@ -84,20 +84,22 @@ const PAIR_ROWS = table("comparisons.csv").filter(r => byId.has(r.a) && byId.has
 const VERSUS = groupComparisons(PAIR_ROWS, byId);
 // Partner offers (affiliate links), shown in their own labelled card.
 const PARTNERS = existsSync(join(ROOT, "data", "partners.json")) ? JSON.parse(readFileSync(join(ROOT, "data", "partners.json"), "utf8")) : {};
-const OFFERS = new Map((existsSync(join(ROOT, "data", "partner_links.csv")) ? table("partner_links.csv") : [])
-  .filter(r => byId.has(r.cert_id) && PARTNERS[r.partner] && /^https:\/\//.test(r.url))
-  .map(r => [r.cert_id, { ...PARTNERS[r.partner], ...(r.status === "soon" ? PARTNERS[r.partner].soon : {}), id: r.partner, url: r.url }]));
+const OFFERS = new Map();
+for (const r of (existsSync(join(ROOT, "data", "partner_links.csv")) ? table("partner_links.csv") : [])) {
+  if (!byId.has(r.cert_id) || !PARTNERS[r.partner] || !/^https:\/\//.test(r.url)) continue;
+  if (!OFFERS.has(r.cert_id)) OFFERS.set(r.cert_id, []);
+  OFFERS.get(r.cert_id).push({ ...PARTNERS[r.partner], ...(r.status === "soon" ? PARTNERS[r.partner].soon : {}), id: r.partner, url: r.url });
+}
+const THEME = t => (/^[a-z0-9-]{1,32}$/.test(t || "") ? ` partner--${t}` : "");
 function partnerCard(c) {
-  const o = OFFERS.get(c.id);
-  if (!o) return "";
-  return `  <aside class="partner-card" aria-label="Partner offer: ${esc(o.name)}">
-    <div class="partner-top"><span class="partner-flag">Partner</span><span class="partner-disclosure">Affiliate link</span></div>
+  return (OFFERS.get(c.id) || []).map(o => `  <aside class="partner-card${THEME(o.theme)}" aria-label="Partner offer: ${esc(o.name)}">
+    <div class="partner-top">${o.theme ? `<span class="partner-mark" aria-hidden="true">${esc(o.name[0])}</span><span class="partner-brand">${esc(o.name)}</span>` : ""}<span class="partner-flag">Partner</span><span class="partner-disclosure">Affiliate link</span></div>
     <strong class="partner-title">${esc(c.acronym)} ${esc(o.what)} by ${esc(o.name)}</strong>
     <p class="partner-pitch">${esc(o.pitch)}</p>
     <a class="partner-cta" href="${esc(o.url)}" rel="sponsored noopener">${esc(o.cta)} →</a>
-    <p class="partner-fine">This offer does not change what is listed, the order of the study plan or any price on this page.</p>
+    <p class="partner-fine">${o.note ? `${esc(o.note)} ` : ""}This offer does not change what is listed, the order of the study plan or any price on this page.</p>
   </aside>
-`;
+`).join("");
 }
 const PAIRS = [...new Map(PAIR_ROWS.map(r => [[r.a, r.b].sort().join("|"), r])).values()];
 
@@ -1157,7 +1159,7 @@ ${[...vendors].sort((a, b) => a.localeCompare(b)).join(", ")}.
 - [Dataset as JSON](${SITE}data/certs.json) and [as CSV](${SITE}data/certs.csv)
 - [Preparation resources (CSV)](${SITE}data/resources.csv): exam guides, courses, labs and books per certification, ${[...RESOURCES.values()].reduce((k, l) => k + l.length, 0)} links for ${RESOURCES.size} certifications
 - Study plans: ${RESOURCES.size} certifications have an ordered plan at \`${SITE}certs/plan-<id>.html\`, for example ${SITE}certs/plan-oscp.html
-- Partner links: some certifications show one clearly labelled partner offer (${Object.values(PARTNERS).map(p => p.name).join(", ") || "none"}, practice exams). These are affiliate links. They sit in their own card, never inside the study plan, and do not change what is listed or in what order. The list is in ${SITE}data/partner_links.csv
+- Partner links: some certifications show one clearly labelled partner offer (${Object.values(PARTNERS).map(p => p.name).join(", ") || "none"}, practice exams and study portals). These are affiliate links. They sit in their own card, never inside the study plan, and do not change what is listed or in what order. The list is in ${SITE}data/partner_links.csv
 - [Comparison pairs (CSV)](${SITE}data/comparisons.csv): the ${PAIRS.length} pairs that have a side-by-side page
 - Comparison pages exist in eight languages. English is under \`certs/\`; the others use the same file name under \`es/\`, \`fr/\`, \`de/\`, \`it/\`, \`ar/\`, \`ko/\` and \`he/\`, for example ${SITE}es/${PAIRS.length ? compareFile(PAIRS[0].a, PAIRS[0].b) : "compare-a-vs-b.html"}
 ${LISTS.map(l => `- [${l.name}](${SITE}certs/${listFile(l)}): ${listItems(l).length} certifications`).join("\n")}

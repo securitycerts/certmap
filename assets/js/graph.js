@@ -2,8 +2,8 @@
 // is a vendored bundle that is only fetched the first time someone opens this
 // view, so the matrix and the list never pay for it.
 
-import { fmtLocalPrice } from "./format.js?v=ab5a37a8";
-import { NOTE_MAX, STICKY_MAX, STICKY_LIMIT } from "./paths.js?v=ab5a37a8";
+import { fmtLocalPrice } from "./format.js?v=335448b1";
+import { NOTE_MAX, STICKY_MAX, STICKY_LIMIT } from "./paths.js?v=335448b1";
 
 const LEVELS = ["beginner", "intermediate", "advanced", "expert"];
 const COL_W = 300, ROW_H = 190;

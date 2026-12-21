@@ -312,6 +312,17 @@ ol.terms li { margin-bottom: 7px; max-width: 78ch; }
 .partner-cta:focus-visible { outline: 2px solid var(--partner); outline-offset: 2px; }
 .partner-fine { margin: 10px 0 0; max-width: none; font-size: 11.5px; color: var(--muted); text-align: start; }
 
+/* SummitCert: its own violet and gold, the square "S" mark and rounder corners. */
+.partner--summitcert { --partner: #7c3aed; --sc-gold: #d4a017;
+  border-color: color-mix(in srgb, #7c3aed 50%, var(--border)); border-radius: 16px;
+  background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, #7c3aed 16%, transparent), transparent 55%), var(--panel); }
+.partner--summitcert::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; border-radius: 16px 0 0 16px; background: linear-gradient(#8b5cf6, #6d28d9); }
+.partner--summitcert .partner-mark { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; font: 800 14px var(--sans); color: #fff; background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+.partner--summitcert .partner-brand { font: 700 13.5px var(--sans); color: var(--text); letter-spacing: .01em; }
+.partner--summitcert .partner-flag { color: #1a1205; background: var(--sc-gold); }
+.partner--summitcert .partner-cta { color: #fff; background: linear-gradient(135deg, #8b5cf6, #6d28d9); border-radius: 12px; padding: 8px 16px; }
+.partner--summitcert .partner-cta:hover { color: #fff; }
+
 .donate-total { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0 0 16px; }
 .donate-total dt { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .donate-total dd { margin: 2px 0 0; font: 600 18px ui-monospace, "SF Mono", Menlo, monospace; color: var(--text); }

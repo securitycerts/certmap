@@ -1,12 +1,12 @@
 import {
   LEVELS, LEVELS_DISPLAY, LEVEL_LABEL, LEVEL_ORDER, LEVEL_HOURS,
   fmtPrice, fmtLocalPrice, fmtAgo, isStale, slug,
-} from "./format.js?v=ab5a37a8";
-import { rateSource } from "./currency.js?v=ab5a37a8";
-import { el, svg } from "./dom.js?v=ab5a37a8";
-import { makeLogo } from "./logo.js?v=ab5a37a8";
-import { studyPlan } from "./data.js?v=ab5a37a8";
-import { orderByPrerequisite, pathSummary, pathTotals, NOTE_MAX } from "./paths.js?v=ab5a37a8";
+} from "./format.js?v=335448b1";
+import { rateSource } from "./currency.js?v=335448b1";
+import { el, svg } from "./dom.js?v=335448b1";
+import { makeLogo } from "./logo.js?v=335448b1";
+import { studyPlan } from "./data.js?v=335448b1";
+import { orderByPrerequisite, pathSummary, pathTotals, NOTE_MAX } from "./paths.js?v=335448b1";
 
 export { slug, fmtPrice };
 
@@ -394,16 +394,18 @@ export function renderDrawer(root, c, byId) {
     el("a", { class: "btn", href: new URL(`../../letter/#${c.id}`, import.meta.url).href, text: "Ask your employer to fund it →" })));
 
   // A partner offer sits after the study plan, set apart and labelled as such.
-  const offer = _dataRef?.partnerOffers?.get(c.id);
-  if (offer) {
-    children.push(el("aside", { class: "partner-card", "aria-label": `Partner offer: ${offer.name}` },
+  for (const offer of _dataRef?.partnerOffers?.get(c.id) || []) {
+    const theme = /^[a-z0-9-]{1,32}$/.test(offer.theme || "") ? ` partner--${offer.theme}` : "";
+    children.push(el("aside", { class: `partner-card${theme}`, "aria-label": `Partner offer: ${offer.name}` },
       el("div", { class: "partner-top" },
+        ...(theme ? [el("span", { class: "partner-mark", "aria-hidden": "true", text: offer.name[0] }), el("span", { class: "partner-brand", text: offer.name })] : []),
         el("span", { class: "partner-flag", text: "Partner" }),
         el("span", { class: "partner-disclosure", text: "Affiliate link" }),
       ),
       el("strong", { class: "partner-title", text: `${c.acronym} ${offer.what} by ${offer.name}` }),
       el("p", { class: "partner-pitch", text: offer.pitch }),
       el("a", { class: "partner-cta", href: offer.url, target: "_blank", rel: "sponsored noopener", text: `${offer.cta} →` }),
+      ...(offer.note ? [el("p", { class: "partner-fine", text: offer.note })] : []),
     ));
   }
 

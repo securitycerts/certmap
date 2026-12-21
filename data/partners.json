@@ -10,5 +10,14 @@
       "pitch": "Certsqill is preparing this course. Its page already covers the exam format, requirements and cost, and you can sign up to hear when the practice exams open.",
       "cta": "Get notified at launch"
     }
+  },
+  "summitcert": {
+    "name": "SummitCert",
+    "theme": "summitcert",
+    "home": "https://summitcertpublications.com/",
+    "what": "study portal",
+    "pitch": "Exam-style practice questions with explanations, a timed mock exam, flashcards and a glossary in one portal. One-time purchase with lifetime access, and a free sample before you buy.",
+    "cta": "Try a free sample",
+    "note": "SummitCert is an independent publisher, not an official CompTIA provider."
   }
 }
