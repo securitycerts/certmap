@@ -12,7 +12,7 @@
   "issuer": null,
   "domain": "Cloud/SysOps",
   "level": "advanced",
-  "price_usd": 1176,
+  "price_usd": 1177,
   "hands_on": true,
   "page": "https://certmap.dev/certs/grte.html",
   "api": "https://certmap.dev/api/v1/certs/grte.json",
@@ -28,8 +28,8 @@
   "price_original": {
    "amount": 1099,
    "currency": "EUR",
-   "usd_rate": 1.0704,
-   "rate_date": "2026-12-18"
+   "usd_rate": 1.070698,
+   "rate_date": "2026-12-21"
   },
   "duration_min": 720,
   "exam_count": 1,

@@ -12,7 +12,7 @@
   "issuer": null,
   "domain": "Cloud/SysOps",
   "level": "expert",
-  "price_usd": 512,
+  "price_usd": 511,
   "hands_on": true,
   "page": "https://certmap.dev/certs/ccpenx-aws.html",
   "api": "https://certmap.dev/api/v1/certs/ccpenx-aws.json",
@@ -28,8 +28,8 @@
   "price_original": {
    "amount": 400,
    "currency": "GBP",
-   "usd_rate": 1.279656,
-   "rate_date": "2026-12-18"
+   "usd_rate": 1.27856,
+   "rate_date": "2026-12-21"
   },
   "duration_min": 420,
   "exam_count": 1,
