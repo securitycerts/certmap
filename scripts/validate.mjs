@@ -112,7 +112,7 @@ function validateExtras(ids) {
       const [id, partner, url] = [r[at("cert_id")], r[at("partner")], r[at("url")]].map(v => (v || "").trim());
       if (!ids.has(id)) errors.push(`partner_links.csv: unknown cert "${id}"`);
       if (!partners[partner]) errors.push(`partner_links.csv [${id}]: unknown partner "${partner}"`);
-      if (!/^https:\/\/[^\s]+[?&]ref=certmap(&|$)/.test(url)) errors.push(`partner_links.csv [${id}]: url must be https and carry ref=certmap`);
+      if (!/^https:\/\/[^\s]+[?&]ref=(certmap|[A-Z0-9]{4,16})(&|$)/.test(url)) errors.push(`partner_links.csv [${id}]: url must be https and carry a ref code`);
       if (seenPl.has(`${id}|${partner}`)) errors.push(`partner_links.csv: "${id}" listed twice for ${partner}`);
       seenPl.add(`${id}|${partner}`);
     }
