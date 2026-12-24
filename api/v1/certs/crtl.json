@@ -12,7 +12,7 @@
   "issuer": null,
   "domain": "Penetration Testing",
   "level": "expert",
-  "price_usd": 574,
+  "price_usd": 573,
   "hands_on": true,
   "page": "https://certmap.dev/certs/crtl.html",
   "api": "https://certmap.dev/api/v1/certs/crtl.json",
@@ -27,8 +27,8 @@
   "price_original": {
    "amount": 449,
    "currency": "GBP",
-   "usd_rate": 1.278576,
-   "rate_date": "2026-12-22"
+   "usd_rate": 1.27621,
+   "rate_date": "2026-12-23"
   },
   "duration_min": null,
   "exam_count": 1,

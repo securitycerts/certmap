@@ -12,7 +12,7 @@
   "issuer": null,
   "domain": "Software Security",
   "level": "intermediate",
-  "price_usd": 320,
+  "price_usd": 319,
   "hands_on": true,
   "page": "https://certmap.dev/certs/c-aimlpen.html",
   "api": "https://certmap.dev/api/v1/certs/c-aimlpen.json",
@@ -28,8 +28,8 @@
   "price_original": {
    "amount": 250,
    "currency": "GBP",
-   "usd_rate": 1.278576,
-   "rate_date": "2026-12-22"
+   "usd_rate": 1.27621,
+   "rate_date": "2026-12-23"
   },
   "duration_min": 240,
   "exam_count": 1,

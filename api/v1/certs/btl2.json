@@ -12,7 +12,7 @@
   "issuer": null,
   "domain": "Incident Handling",
   "level": "advanced",
-  "price_usd": 2556,
+  "price_usd": 2551,
   "hands_on": true,
   "page": "https://certmap.dev/certs/btl2.html",
   "api": "https://certmap.dev/api/v1/certs/btl2.json",
@@ -29,8 +29,8 @@
   "price_original": {
    "amount": 1999,
    "currency": "GBP",
-   "usd_rate": 1.278576,
-   "rate_date": "2026-12-22"
+   "usd_rate": 1.27621,
+   "rate_date": "2026-12-23"
   },
   "duration_min": 4320,
   "exam_count": 1,
