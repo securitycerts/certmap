@@ -2822,7 +2822,7 @@
    "issuer": null,
    "domain": "Penetration Testing",
    "level": "beginner",
-   "price_usd": 351,
+   "price_usd": 352,
    "hands_on": false,
    "page": "https://certmap.dev/certs/cpsa.html",
    "api": "https://certmap.dev/api/v1/certs/cpsa.json"
@@ -4642,7 +4642,7 @@
    "issuer": null,
    "domain": "Incident Handling",
    "level": "beginner",
-   "price_usd": 351,
+   "price_usd": 352,
    "hands_on": false,
    "page": "https://certmap.dev/certs/cpia.html",
    "api": "https://certmap.dev/api/v1/certs/cpia.json"
@@ -4824,7 +4824,7 @@
    "issuer": null,
    "domain": "Cloud/SysOps",
    "level": "advanced",
-   "price_usd": 1173,
+   "price_usd": 1172,
    "hands_on": true,
    "page": "https://certmap.dev/certs/arte.html",
    "api": "https://certmap.dev/api/v1/certs/arte.json"
@@ -4837,7 +4837,7 @@
    "issuer": null,
    "domain": "Cloud/SysOps",
    "level": "advanced",
-   "price_usd": 1173,
+   "price_usd": 1172,
    "hands_on": true,
    "page": "https://certmap.dev/certs/azrte.html",
    "api": "https://certmap.dev/api/v1/certs/azrte.json"
@@ -4850,7 +4850,7 @@
    "issuer": null,
    "domain": "Cloud/SysOps",
    "level": "advanced",
-   "price_usd": 1173,
+   "price_usd": 1172,
    "hands_on": true,
    "page": "https://certmap.dev/certs/grte.html",
    "api": "https://certmap.dev/api/v1/certs/grte.json"
