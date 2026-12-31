@@ -12,7 +12,7 @@
   "issuer": null,
   "domain": "Security & Risk Management",
   "level": "beginner",
-  "price_usd": 128,
+  "price_usd": 127,
   "hands_on": false,
   "page": "https://certmap.dev/certs/csedp.html",
   "api": "https://certmap.dev/api/v1/certs/csedp.json",
@@ -27,8 +27,8 @@
   "price_original": {
    "amount": 100,
    "currency": "GBP",
-   "usd_rate": 1.278184,
-   "rate_date": "2026-12-29"
+   "usd_rate": 1.26989,
+   "rate_date": "2026-12-30"
   },
   "duration_min": 60,
   "exam_count": 1,

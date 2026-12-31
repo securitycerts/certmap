@@ -12,7 +12,7 @@
   "issuer": null,
   "domain": "Cloud/SysOps",
   "level": "advanced",
-  "price_usd": 1172,
+  "price_usd": 1165,
   "hands_on": true,
   "page": "https://certmap.dev/certs/azrte.html",
   "api": "https://certmap.dev/api/v1/certs/azrte.json",
@@ -28,8 +28,8 @@
   "price_original": {
    "amount": 1099,
    "currency": "EUR",
-   "usd_rate": 1.0662,
-   "rate_date": "2026-12-29"
+   "usd_rate": 1.059704,
+   "rate_date": "2026-12-30"
   },
   "duration_min": 720,
   "exam_count": 1,
